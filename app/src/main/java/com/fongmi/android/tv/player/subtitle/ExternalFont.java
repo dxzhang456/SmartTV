@@ -347,7 +347,7 @@ public final class ExternalFont {
 
     /**
      * Reads the family name from the sfnt "name" table (name ID 1, Windows
-     * platform preferred). Keeps the dependency footprint small: webtv does not
+     * platform preferred). Keeps the dependency footprint small: Smart影视 does not
      * bundle the upstream libass font parser.
      */
     @Nullable

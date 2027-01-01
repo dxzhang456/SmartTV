@@ -380,7 +380,10 @@ public class Setting {
     }
 
     public static String getLanguage() {
-        return DisplaySettings.normalizeLanguage(Prefers.getString("language", DisplaySettings.LANGUAGE_ENGLISH));
+        // 首次启动还没有保存过语言时跟随系统语言，否则中文系统会默认显示英文。
+        String saved = Prefers.getString("language", "");
+        if (saved == null || saved.trim().isEmpty()) return DisplaySettings.normalizeLanguage(Locale.getDefault().toLanguageTag());
+        return DisplaySettings.normalizeLanguage(saved);
     }
 
     public static void putLanguage(String language) {
