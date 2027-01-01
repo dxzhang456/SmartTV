@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.4 — Python 源可用 lxml / pycryptodome / pyquery
+
+自研 CPython 运行时（`pymod`）1.0.3 里只带了标准库和 requests，`.py` 源最常见的三样东西 `from lxml import etree`、`from Crypto.Cipher import AES`、`from pyquery import PyQuery` 一导入就 ImportError。本次把这几套轮子按同一套规则接进运行时：
+
+- **lxml 4.6.3**（cp38 / Android）：`etree`、`objectify`、`sax`、`builder`、`_elementpath`、`html.clean`、`html.diff` 共 7 个扩展模块，另加它硬依赖的 `libxml2` 2.9.8 与 `libxslt` 1.1.32 / `libexslt`（三个独立 .so，由 DT_NEEDED 自然链接，`libz` 走系统库）。
+- **pycryptodome 3.9.4**：AES / DES / ARC4 / ChaCha20 等 `Crypto.Cipher` 模块、MD5 / SHA 系列 / BLAKE2 / RIPEMD160 等 `Crypto.Hash` 模块，以及 `Crypto.PublicKey`、`Crypto.Protocol.KDF`、`Crypto.Util` 共 38 个扩展模块。
+- **pyquery 2.0.2 + cssselect 1.2.0**（纯 py，进 `deps.zip`），配合上面的 lxml 即可用 `pq(...)` 选择器。
+
+打包规则沿用既有约定：Android 只认 `lib*.so` 形式的原生库，扩展模块统一改名成 `lib_py_<模块全名>.so`（`Crypto.Cipher._raw_aes` → `lib_py_Crypto_Cipher__raw_aes.so`），由 `_bootstrap.py` 的 finder 反查真实模块名；纯 Python 部分进 `deps.zip` 走 zipimport。运行时版本戳 `REV` 提升到 `3.8.13-1/6`，覆盖安装后首次启动会重新释放 assets 里的标准库与依赖。
+
+- 体积：完整版 full-arm64 78.2 → 81.2 MB、full-armv7 76.6 → 79.6 MB（每个 ABI 多约 4.8 MB 未压缩原生库）；精简版不含 Python 运行时，体积不变。
+- 版本号 1.0.4（versionCode 736）。
+
 ## 1.0.3 — 修复 Android 6 上 js 源（含豆瓣）全部失效
 
 电视是 Android 6.0.1（API 23）。日志里的 `NoClassDefFoundError: Ljava/util/concurrent/CompletableFuture;` 出自本项目的 `com.fongmi.quickjs.utils.Async`，不是 spider.jar：jar 的 dex 里根本没有这个类名。`CompletableFuture` 是 API 24 才进平台的类，core library desugaring（desugar_jdk_libs）并不回填它——APK 里只有 `j$.util.concurrent.ConcurrentHashMap` 一类，没有 `j$.util.concurrent.CompletableFuture`。于是 `Async.<init>` 在 API 23 上一构造就抛错，经过它的每一次 js 调用（`com.fongmi.quickjs.crawler.Spider` 的 init/home/search/detail/play）全部失败。
