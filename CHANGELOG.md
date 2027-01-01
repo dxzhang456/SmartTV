@@ -9,6 +9,7 @@
 - 补上 spider.jar 期望的宿主接口，让依赖它们的 jar 源不再在建实例时就崩：新增 `com.github.catvod.crawler.SpiderApi`（log / multiReq / getAddress / getPort / webParse）与 `Spider.initApi()`、`Spider.getActivity()`，由 `JarLoader` 在 init 后注入，App 启动时安装地址/端口/Activity 来源。`multiReq` 是并发批量请求（返回带 content 的 JSON 数组，与上游一致）；`webParse` 需要 WebView 的 `/webparse/` 路由，本壳子没有，明确降级返回空串并记日志。
 - 补 `com.github.catvod.spider.AppFQ.b()`：jar 里的 `AnimeHuazi` 调用它取请求头，而这个 jar 自身没有该类（配置里确有 `csp_AnimeHuazi` 站点），宿主补一份最小请求头即可恢复；R8 规则里保留该类。
 - 另外两例日志里的报错核实后不属于本项目的 bug：`Failed resolution of: Lcom/github/catvod/spider/AppFQ;` 是发行版 spider.jar 内部悬空引用（jar 的 2307 个类中没有这个类，配置里也没有任何 `csp_AppFQ` 站点）；`org.json.JSONException: Value <html>` 是源站返回 HTML 而不是 JSON（源侧被拦截或地址失效）。
+- 自研 Python 运行时（新模块 `pymod`），让 API 23 也能跑 `.py` 源：Chaquopy 17 官方要求 minSdk ≥ 24，这里直接复用其预编译的 CPython 3.8 二进制（含 ssl / sqlite3 / bz2 / lzma / ctypes 等扩展模块）＋自写 JNI 桥。三处绕不开的坑：扩展模块在 APK 里必须改名成 `lib_py_*.so`（Android 只认 `lib*.so`，且禁止从数据目录 dlopen），由 `_bootstrap.py` 的 finder 映射回真实模块名；标准库要解压成真实目录（zipimport 解压依赖 zlib，而 zlib 自身是扩展模块，用 zip 会死在 `Py_Initialize` 里）；补 `TMPDIR`（Android 没有 /tmp，certifi 导入即抛 FileNotFoundError）。已在真机（Android 6.0.1 / armeabi-v7a）验证 home / search / detail 全通。
 - 版本号 1.0.3（versionCode 735）。
 
 ## 1.0.2 — 主页默认壁纸换新
