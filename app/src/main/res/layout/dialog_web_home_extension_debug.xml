@@ -21,7 +21,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/web_home_extension_debug_title"
-            android:textColor="@color/black"
+            android:textColor="@color/smart_text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -138,7 +138,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
             app:hintEnabled="false">
 
@@ -151,7 +151,7 @@
                 android:inputType="textMultiLine|textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:scrollbars="none"
-                android:textColor="@color/black" />
+                android:textColor="@color/smart_text_primary" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -160,7 +160,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
             app:hintEnabled="false">
 
@@ -173,7 +173,7 @@
                 android:inputType="textMultiLine|textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:scrollbars="none"
-                android:textColor="@color/black" />
+                android:textColor="@color/smart_text_primary" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -181,7 +181,7 @@
             android:id="@+id/networkLayout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/white"
+            android:background="@color/smart_surface_raised"
             android:orientation="vertical"
             android:padding="8dp"
             android:visibility="gone">
@@ -257,9 +257,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:hint="@string/web_home_extension_network_filter"
-                app:boxBackgroundColor="@color/white"
+                app:boxBackgroundColor="@color/smart_field_bg"
                 app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-                app:hintTextColor="#5F6368">
+                app:hintTextColor="@color/smart_text_secondary">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/networkSearch"
@@ -270,8 +270,8 @@
                     android:scrollHorizontally="true"
                     android:scrollbars="none"
                     android:maxLines="1"
-                    android:textColor="@color/black"
-                    android:textColorHint="#666666" />
+                    android:textColor="@color/smart_text_primary"
+                    android:textColorHint="@color/smart_text_hint" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -280,7 +280,7 @@
                 android:layout_height="0dp"
                 android:layout_marginTop="8dp"
                 android:layout_weight="1"
-                android:background="#FAFAFA">
+                android:background="@color/smart_surface_raised">
 
                 <com.fongmi.android.tv.ui.custom.CustomNestedScrollView
                     android:id="@+id/networkRowsVertical"
@@ -323,7 +323,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/web_home_extension_network_detail"
-                    android:textColor="#202124"
+                    android:textColor="@color/smart_text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -368,7 +368,7 @@
                 android:id="@+id/networkDetailFrame"
                 android:layout_width="match_parent"
                 android:layout_height="128dp"
-                android:background="#FAFAFA">
+                android:background="@color/smart_surface_raised">
 
                 <com.fongmi.android.tv.ui.custom.SafeScrollEditText
                     android:id="@+id/networkDetail"
@@ -381,7 +381,7 @@
                     android:padding="8dp"
                     android:scrollHorizontally="true"
                     android:scrollbars="none"
-                        android:textColor="@color/black"
+                        android:textColor="@color/smart_text_primary"
                     android:textIsSelectable="true"
                     android:textSize="12sp" />
 
@@ -394,7 +394,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
             app:hintEnabled="false">
 
@@ -408,8 +408,8 @@
                 android:inputType="textMultiLine|textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:scrollbars="none"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 

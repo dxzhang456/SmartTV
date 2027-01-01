@@ -18,9 +18,13 @@ if (gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') }
 // locate the commit that produced that build, so the APK now records its own provenance.
 def gitOutput = { List<String> args ->
     try {
-        def process = args.execute(null, rootProject.file('.'))
-        process.waitFor()
-        process.exitValue() == 0 ? process.text.trim() : 'unknown'
+        def process = new ProcessBuilder(args).directory(rootProject.file('.')).redirectErrorStream(true).start()
+        if (!process.waitFor(15, java.util.concurrent.TimeUnit.SECONDS)) {
+            process.destroyForcibly()
+            return 'unknown'
+        }
+        def out = process.inputStream.getText('UTF-8')
+        process.exitValue() == 0 ? out.trim() : 'unknown'
     } catch (Exception ignored) {
         'unknown'
     }
@@ -35,7 +39,7 @@ android {
     compileSdk libs.versions.compileSdk.get().toInteger()
 
     defaultConfig {
-        applicationId "com.fongmi.android.tv"
+        applicationId "com.smarttv.tv"
         minSdk libs.versions.minSdk.get().toInteger()
         targetSdk libs.versions.targetSdk.get().toInteger()
         versionCode 732
@@ -65,7 +69,7 @@ android {
         full {
             dimension "edition"
             buildConfigField "boolean", "FEATURE_MPV", "true"
-            buildConfigField "boolean", "FEATURE_PYTHON", "true"
+            buildConfigField "boolean", "FEATURE_PYTHON", "false"
         }
         //精简版：去掉 MPV 内核(约37MB)与 Python 运行时(约21MB)，保留 EXO/IJK 双内核与全部源协议。
         lite {
@@ -95,6 +99,12 @@ android {
     buildFeatures {
         buildConfig = true
         viewBinding = true
+    }
+
+    sourceSets {
+        //API23(minSdk 23) 构建：Chaquopy 要求 minSdk>=24，full 不再携带 Python 运行时，
+        //直接复用 lite 的 com.fongmi.chaquo 编译桩，Py 类源走空实现降级。
+        full.java.srcDirs += 'src/lite/java'
     }
 
     signingConfigs {
@@ -171,7 +181,6 @@ androidComponents {
 dependencies {
     implementation fileTree(dir: "libs", include: ["*.aar"])
     implementation project(':catvod')
-    fullImplementation project(':chaquo')
     implementation project(':quickjs')
     implementation libs.appcompat
     implementation libs.lifecycle.service

@@ -19,7 +19,7 @@
             android:layout_weight="1"
             android:gravity="start|center_vertical"
             android:text="@string/mpv_config_create_title"
-            android:textColor="#202124"
+            android:textColor="@color/smart_text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -32,7 +32,7 @@
             android:focusable="true"
             android:padding="10dp"
             android:src="@drawable/ic_dialog_close"
-            android:tint="#5F6368" />
+            android:tint="@color/smart_text_secondary" />
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -41,10 +41,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:background="#FFFFE0"
+        android:background="@color/smart_warning_surface"
         android:padding="10dp"
         android:text="@string/mpv_config_script_warning"
-        android:textColor="#7A4E00"
+        android:textColor="@color/smart_warning_text"
         android:textSize="13sp"
         android:visibility="gone" />
 
@@ -54,7 +54,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="@string/mpv_config_create_desc"
-        android:textColor="#5F6368"
+        android:textColor="@color/smart_text_secondary"
         android:textSize="13sp" />
 
     <com.google.android.material.textview.MaterialTextView
@@ -62,7 +62,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:text="@string/mpv_config_name_optional"
-        android:textColor="#3C4043"
+        android:textColor="@color/smart_text_primary"
         android:textSize="14sp"
         android:textStyle="bold" />
 
@@ -90,7 +90,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:text="@string/mpv_config_choose_action"
-        android:textColor="#3C4043"
+        android:textColor="@color/smart_text_primary"
         android:textSize="14sp"
         android:textStyle="bold" />
 
@@ -124,7 +124,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/mpv_config_text_edit"
-                android:textColor="#202124"
+                android:textColor="@color/smart_text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -132,7 +132,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/mpv_config_text_edit_desc"
-                android:textColor="#80868B"
+                android:textColor="@color/smart_text_hint"
                 android:textSize="12sp" />
 
         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -141,7 +141,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="@drawable/ic_sync_arrow_right"
-            android:tint="#80868B" />
+            android:tint="@color/smart_text_hint" />
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -175,7 +175,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/mpv_config_import_url"
-                android:textColor="#202124"
+                android:textColor="@color/smart_text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -183,7 +183,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/mpv_config_import_url_desc"
-                android:textColor="#80868B"
+                android:textColor="@color/smart_text_hint"
                 android:textSize="12sp" />
 
         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -192,7 +192,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="@drawable/ic_sync_arrow_right"
-            android:tint="#80868B" />
+            android:tint="@color/smart_text_hint" />
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -227,7 +227,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/mpv_config_import_file"
-                android:textColor="#202124"
+                android:textColor="@color/smart_text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -235,7 +235,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/mpv_config_import_file_desc"
-                android:textColor="#80868B"
+                android:textColor="@color/smart_text_hint"
                 android:textSize="12sp" />
 
         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -244,7 +244,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="@drawable/ic_sync_arrow_right"
-            android:tint="#80868B" />
+            android:tint="@color/smart_text_hint" />
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -260,7 +260,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/mpv_config_import_url"
-            android:textColor="#3C4043"
+            android:textColor="@color/smart_text_primary"
             android:textSize="14sp"
             android:textStyle="bold" />
 

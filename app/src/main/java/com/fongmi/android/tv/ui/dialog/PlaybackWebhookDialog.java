@@ -214,14 +214,14 @@ public class PlaybackWebhookDialog extends BaseAlertDialog {
         header.setOrientation(LinearLayoutCompat.HORIZONTAL);
         root.addView(header, new LinearLayoutCompat.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        MaterialTextView title = text(config.displayName(), 15, Color.BLACK, true);
+        MaterialTextView title = text(config.displayName(), 15, Color.parseColor("#E8EEF6"), true);
         header.addView(title, new LinearLayoutCompat.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         MaterialTextView status = badge(status(config), statusColor(config));
         header.addView(status);
 
         addDetail(root, config.url);
         addDetail(root, meta(config));
-        if (config.suspended && !TextUtils.isEmpty(config.lastError)) addDetail(root, getString(R.string.playback_webhook_last_error, config.lastError), Color.parseColor("#B3261E"));
+        if (config.suspended && !TextUtils.isEmpty(config.lastError)) addDetail(root, getString(R.string.playback_webhook_last_error, config.lastError), Color.parseColor("#E39097"));
 
         LinearLayoutCompat actions = new LinearLayoutCompat(requireContext());
         actions.setGravity(Gravity.CENTER_VERTICAL);
@@ -431,9 +431,9 @@ public class PlaybackWebhookDialog extends BaseAlertDialog {
     }
 
     private int statusColor(WebhookConfig config) {
-        if (config.suspended) return Color.parseColor("#B3261E");
-        if (config.enabled && config.isUsable()) return Color.parseColor("#137333");
-        return Color.parseColor("#5F6368");
+        if (config.suspended) return Color.parseColor("#E39097");
+        if (config.enabled && config.isUsable()) return Color.parseColor("#7FC29B");
+        return Color.parseColor("#A3B3C6");
     }
 
     private WebhookConfig copy(WebhookConfig source) {
@@ -528,7 +528,7 @@ public class PlaybackWebhookDialog extends BaseAlertDialog {
         button.setMinimumHeight(dp(36));
         button.setPadding(dp(6), 0, dp(6), 0);
         ColorStateList bg = ContextCompat.getColorStateList(requireContext(), tonal ? R.color.dialog_tonal_button_bg : R.color.dialog_outlined_button_bg);
-        ColorStateList fg = danger ? ColorStateList.valueOf(Color.parseColor("#B3261E")) : ContextCompat.getColorStateList(requireContext(), tonal ? R.color.dialog_tonal_button_text : R.color.dialog_outlined_button_text);
+        ColorStateList fg = danger ? ColorStateList.valueOf(Color.parseColor("#E39097")) : ContextCompat.getColorStateList(requireContext(), tonal ? R.color.dialog_tonal_button_text : R.color.dialog_outlined_button_text);
         button.setBackgroundTintList(bg);
         button.setTextColor(fg);
         if (!tonal) {
@@ -539,7 +539,7 @@ public class PlaybackWebhookDialog extends BaseAlertDialog {
     }
 
     private void addDetail(LinearLayoutCompat root, String value) {
-        addDetail(root, value, Color.parseColor("#5F6368"));
+        addDetail(root, value, Color.parseColor("#A3B3C6"));
     }
 
     private void addDetail(LinearLayoutCompat root, String value, int color) {
@@ -566,7 +566,7 @@ public class PlaybackWebhookDialog extends BaseAlertDialog {
         view.setSingleLine(true);
         view.setPadding(dp(8), dp(3), dp(8), dp(3));
         GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(Color.parseColor("#FFFFFF"));
+        drawable.setColor(Color.parseColor("#182636"));
         drawable.setStroke(dp(1), color);
         drawable.setCornerRadius(dp(6));
         view.setBackground(drawable);
@@ -575,8 +575,8 @@ public class PlaybackWebhookDialog extends BaseAlertDialog {
 
     private GradientDrawable rowBackground(WebhookConfig config) {
         GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(Color.parseColor(config.suspended ? "#FFF7F7" : "#F5F6F7"));
-        drawable.setStroke(dp(1), Color.parseColor(config.isUsable() ? "#DADCE0" : "#E2E5E8"));
+        drawable.setColor(Color.parseColor(config.suspended ? "#2C1B22" : "#182636"));
+        drawable.setStroke(dp(1), Color.parseColor(config.isUsable() ? "#28394C" : "#1D2B3A"));
         drawable.setCornerRadius(dp(6));
         return drawable;
     }

@@ -37,31 +37,48 @@
         <item name="keep_content_on_player_reset">true</item>
     </style>
 
-    <style name="Theme.WebHTV.LightDialog" parent="Theme.Material3.Light.Dialog.Alert">
+    <style name="Theme.WebHTV.LightDialog" parent="Theme.Material3.Dark.Dialog.Alert">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">@color/transparent</item>
-        <item name="android:colorBackground">@color/white</item>
-        <item name="android:textColorPrimary">#202124</item>
-        <item name="android:textColorSecondary">#5F6368</item>
-        <item name="android:textColorHint">#8A8F98</item>
+        <item name="android:colorBackground">@color/smart_surface</item>
+        <item name="android:textColorPrimary">@color/smart_text_primary</item>
+        <item name="android:textColorSecondary">@color/smart_text_secondary</item>
+        <item name="android:textColorHint">@color/smart_text_hint</item>
         <item name="android:fontFamily">sans</item>
         <item name="android:textCursorDrawable">@drawable/shape_cursor_dialog</item>
-        <item name="colorSurface">@color/white</item>
-        <item name="colorOnSurface">#202124</item>
-        <item name="colorOnSurfaceVariant">#5F6368</item>
-        <item name="colorPrimary">@color/theme_green_dark</item>
-        <item name="colorControlNormal">#5F6368</item>
-        <item name="colorControlActivated">@color/theme_green_dark</item>
-        <item name="isLightTheme">true</item>
+        <item name="colorSurface">@color/smart_surface</item>
+        <item name="colorSurfaceVariant">@color/smart_surface_raised</item>
+        <item name="colorSurfaceContainer">@color/smart_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/smart_surface_raised</item>
+        <item name="colorSurfaceContainerHighest">@color/smart_surface_high</item>
+        <item name="colorOnSurface">@color/smart_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/smart_text_secondary</item>
+        <item name="colorPrimary">@color/smart_accent</item>
+        <item name="colorOnPrimary">@color/smart_on_accent</item>
+        <item name="colorPrimaryContainer">@color/smart_surface_high</item>
+        <item name="colorOnPrimaryContainer">@color/smart_text_primary</item>
+        <item name="colorSecondary">@color/smart_accent</item>
+        <item name="colorError">@color/smart_danger</item>
+        <item name="colorControlNormal">@color/smart_text_secondary</item>
+        <item name="colorControlActivated">@color/smart_accent</item>
+        <item name="colorOutline">@color/smart_stroke</item>
+        <item name="colorOutlineVariant">@color/smart_stroke_soft</item>
+        <item name="isLightTheme">false</item>
     </style>
 
     <style name="ThemeOverlay.WebHTV.LightDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="android:colorBackground">@color/white</item>
-        <item name="colorSurface">@color/white</item>
-        <item name="colorOnSurface">#202124</item>
-        <item name="colorOnSurfaceVariant">#5F6368</item>
-        <item name="colorPrimary">@color/theme_green_dark</item>
-        <item name="isLightTheme">true</item>
+        <item name="android:colorBackground">@color/smart_surface</item>
+        <item name="colorSurface">@color/smart_surface</item>
+        <item name="colorSurfaceVariant">@color/smart_surface_raised</item>
+        <item name="colorSurfaceContainer">@color/smart_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/smart_surface_raised</item>
+        <item name="colorOnSurface">@color/smart_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/smart_text_secondary</item>
+        <item name="colorPrimary">@color/smart_accent</item>
+        <item name="colorOnPrimary">@color/smart_on_accent</item>
+        <item name="colorError">@color/smart_danger</item>
+        <item name="colorOutline">@color/smart_stroke</item>
+        <item name="isLightTheme">false</item>
     </style>
 
 </resources>

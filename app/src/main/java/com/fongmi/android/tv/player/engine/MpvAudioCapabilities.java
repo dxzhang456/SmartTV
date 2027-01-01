@@ -75,7 +75,7 @@ final class MpvAudioCapabilities {
                 .setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE)
                 .build();
-        if (AudioTrack.isDirectPlaybackSupported(format, attributes)) codecs.add(codec);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && AudioTrack.isDirectPlaybackSupported(format, attributes)) codecs.add(codec);
     }
 
     private static void addEncodingCodec(Set<String> codecs, int encoding) {

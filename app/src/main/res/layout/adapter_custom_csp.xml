@@ -37,7 +37,7 @@
             android:focusable="true"
             android:minWidth="72dp"
             android:text="@string/setting_custom_csp_home"
-            android:textColor="@color/black" />
+            android:textColor="@color/smart_text_primary" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/localFiles"
@@ -69,7 +69,7 @@
             android:padding="8dp"
             android:src="@drawable/ic_action_drag"
             android:visibility="gone"
-            app:tint="#5F6368" />
+            app:tint="@color/smart_text_secondary" />
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/more"
@@ -82,7 +82,7 @@
             android:padding="8dp"
             android:src="@drawable/ic_action_more_vert"
             android:visibility="gone"
-            app:tint="#5F6368" />
+            app:tint="@color/smart_text_secondary" />
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/up"
@@ -93,7 +93,7 @@
             android:focusable="true"
             android:padding="8dp"
             android:src="@drawable/ic_subtitle_up"
-            app:tint="#5F6368" />
+            app:tint="@color/smart_text_secondary" />
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/down"
@@ -105,7 +105,7 @@
             android:focusable="true"
             android:padding="8dp"
             android:src="@drawable/ic_subtitle_down"
-            app:tint="#5F6368" />
+            app:tint="@color/smart_text_secondary" />
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/delete"
@@ -117,7 +117,7 @@
             android:focusable="true"
             android:padding="8dp"
             android:src="@drawable/ic_setting_delete"
-            app:tint="#5F6368" />
+            app:tint="@color/smart_text_secondary" />
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -230,9 +230,9 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:hint="@string/dialog_config_name"
-        app:boxBackgroundColor="@color/white"
+        app:boxBackgroundColor="@color/smart_field_bg"
         app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-        app:hintTextColor="#5F6368">
+        app:hintTextColor="@color/smart_text_secondary">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/name"
@@ -242,8 +242,8 @@
             android:importantForAutofill="no"
             android:inputType="textNoSuggestions"
             android:maxLines="1"
-            android:textColor="@color/black"
-            android:textColorHint="#666666" />
+            android:textColor="@color/smart_text_primary"
+            android:textColorHint="@color/smart_text_hint" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -253,9 +253,9 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:hint="@string/setting_custom_csp_api"
-        app:boxBackgroundColor="@color/white"
+        app:boxBackgroundColor="@color/smart_field_bg"
         app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-        app:hintTextColor="#5F6368">
+        app:hintTextColor="@color/smart_text_secondary">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/api"
@@ -266,8 +266,8 @@
             android:inputType="textUri|textNoSuggestions"
             android:scrollHorizontally="true"
             android:maxLines="1"
-            android:textColor="@color/black"
-            android:textColorHint="#666666" />
+            android:textColor="@color/smart_text_primary"
+            android:textColorHint="@color/smart_text_hint" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -277,9 +277,9 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:hint="@string/setting_custom_csp_home_page"
-        app:boxBackgroundColor="@color/white"
+        app:boxBackgroundColor="@color/smart_field_bg"
         app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-        app:hintTextColor="#5F6368">
+        app:hintTextColor="@color/smart_text_secondary">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/homePage"
@@ -290,8 +290,8 @@
             android:inputType="textUri|textNoSuggestions"
             android:scrollHorizontally="true"
             android:maxLines="1"
-            android:textColor="@color/black"
-            android:textColorHint="#666666" />
+            android:textColor="@color/smart_text_primary"
+            android:textColorHint="@color/smart_text_hint" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -301,9 +301,9 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:hint="@string/setting_custom_csp_live_url"
-        app:boxBackgroundColor="@color/white"
+        app:boxBackgroundColor="@color/smart_field_bg"
         app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-        app:hintTextColor="#5F6368">
+        app:hintTextColor="@color/smart_text_secondary">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/liveUrl"
@@ -314,8 +314,8 @@
             android:inputType="textUri|textNoSuggestions"
             android:scrollHorizontally="true"
             android:maxLines="1"
-            android:textColor="@color/black"
-            android:textColorHint="#666666" />
+            android:textColor="@color/smart_text_primary"
+            android:textColorHint="@color/smart_text_hint" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -330,7 +330,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/setting_custom_csp_type"
-            android:textColor="#5F6368"
+            android:textColor="@color/smart_text_secondary"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -388,7 +388,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/setting_custom_csp_player_type"
-            android:textColor="#5F6368"
+            android:textColor="@color/smart_text_secondary"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -469,9 +469,9 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/setting_custom_csp_key"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368">
+            app:hintTextColor="@color/smart_text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/key"
@@ -482,8 +482,8 @@
                 android:inputType="textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -493,9 +493,9 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:hint="@string/setting_custom_csp_type"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368">
+            app:hintTextColor="@color/smart_text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/type"
@@ -506,8 +506,8 @@
                 android:importantForAutofill="no"
                 android:inputType="number"
                 android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -555,11 +555,11 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:hint="@string/setting_custom_csp_extensions"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368"
+            app:hintTextColor="@color/smart_text_secondary"
             app:placeholderText="@string/setting_custom_csp_extensions_example"
-            app:placeholderTextColor="#666666">
+            app:placeholderTextColor="@color/smart_text_hint">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/extensions"
@@ -573,8 +573,8 @@
                 android:minLines="2"
                 android:scrollHorizontally="true"
                 android:scrollbars="horizontal|vertical"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -592,9 +592,9 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/setting_custom_csp_logo"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368">
+            app:hintTextColor="@color/smart_text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/logo"
@@ -605,8 +605,8 @@
                 android:inputType="textUri|textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -616,9 +616,9 @@
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:hint="@string/setting_custom_csp_epg"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368">
+            app:hintTextColor="@color/smart_text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/epg"
@@ -629,8 +629,8 @@
                 android:inputType="textUri|textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -648,9 +648,9 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/setting_custom_csp_ua"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368">
+            app:hintTextColor="@color/smart_text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/ua"
@@ -661,8 +661,8 @@
                 android:inputType="textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -672,9 +672,9 @@
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:hint="@string/setting_custom_csp_referer"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368">
+            app:hintTextColor="@color/smart_text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/referer"
@@ -685,8 +685,8 @@
                 android:inputType="textUri|textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -704,9 +704,9 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/setting_custom_csp_origin"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368">
+            app:hintTextColor="@color/smart_text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/origin"
@@ -717,8 +717,8 @@
                 android:inputType="textUri|textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -728,9 +728,9 @@
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:hint="@string/setting_custom_csp_time_zone"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368">
+            app:hintTextColor="@color/smart_text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/timeZone"
@@ -741,8 +741,8 @@
                 android:inputType="textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -751,9 +751,9 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:hint="@string/setting_custom_csp_timeout"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368">
+            app:hintTextColor="@color/smart_text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/timeout"
@@ -764,8 +764,8 @@
                 android:importantForAutofill="no"
                 android:inputType="number"
                 android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -787,7 +787,7 @@
             android:buttonTint="@color/dialog_checkbox_tint"
             android:minWidth="0dp"
             android:text="@string/setting_custom_csp_hide"
-            android:textColor="@color/black" />
+            android:textColor="@color/smart_text_primary" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/searchable"
@@ -797,7 +797,7 @@
             android:buttonTint="@color/dialog_checkbox_tint"
             android:minWidth="0dp"
             android:text="@string/setting_custom_csp_searchable"
-            android:textColor="@color/black" />
+            android:textColor="@color/smart_text_primary" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/changeable"
@@ -807,7 +807,7 @@
             android:buttonTint="@color/dialog_checkbox_tint"
             android:minWidth="0dp"
             android:text="@string/setting_custom_csp_changeable"
-            android:textColor="@color/black" />
+            android:textColor="@color/smart_text_primary" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/quickSearch"
@@ -817,7 +817,7 @@
             android:buttonTint="@color/dialog_checkbox_tint"
             android:minWidth="0dp"
             android:text="@string/setting_custom_csp_quick_search"
-            android:textColor="@color/black" />
+            android:textColor="@color/smart_text_primary" />
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -833,9 +833,9 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/setting_custom_csp_ext"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368">
+            app:hintTextColor="@color/smart_text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/ext"
@@ -846,8 +846,8 @@
                 android:inputType="textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -857,9 +857,9 @@
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:hint="@string/setting_custom_csp_jar"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368">
+            app:hintTextColor="@color/smart_text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/jar"
@@ -870,8 +870,8 @@
                 android:inputType="textUri|textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -889,9 +889,9 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/setting_custom_csp_click"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368">
+            app:hintTextColor="@color/smart_text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/click"
@@ -902,8 +902,8 @@
                 android:inputType="textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -914,9 +914,9 @@
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:hint="@string/setting_custom_csp_play_url"
-            app:boxBackgroundColor="@color/white"
+            app:boxBackgroundColor="@color/smart_field_bg"
             app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-            app:hintTextColor="#5F6368">
+            app:hintTextColor="@color/smart_text_secondary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/playUrl"
@@ -927,8 +927,8 @@
                 android:inputType="textUri|textNoSuggestions"
                 android:scrollHorizontally="true"
                 android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="#666666" />
+                android:textColor="@color/smart_text_primary"
+                android:textColorHint="@color/smart_text_hint" />
 
         </com.google.android.material.textfield.TextInputLayout>
 

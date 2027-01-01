@@ -222,7 +222,7 @@ public class WebHomeExtensionDebugDialog extends BaseAlertDialog implements Home
                   if(!style){
                     style=document.createElement('style');
                     style.id='__fmInspectStyle';
-                    style.textContent='.__fm-inspect-hover{outline:2px solid #137333!important;outline-offset:2px!important}.__fm-inspect-selected{outline:3px solid #b3261e!important;outline-offset:2px!important}';
+                    style.textContent='.__fm-inspect-hover{outline:2px solid #7FC29B!important;outline-offset:2px!important}.__fm-inspect-selected{outline:3px solid #E39097!important;outline-offset:2px!important}';
                     document.documentElement.appendChild(style);
                   }
                   let hover=null;
@@ -313,7 +313,7 @@ public class WebHomeExtensionDebugDialog extends BaseAlertDialog implements Home
         binding.networkRows.removeAllViews();
         binding.networkRows.addView(networkRow(null, false));
         if (visible.isEmpty()) {
-            MaterialTextView empty = networkText(getString(R.string.web_home_extension_network_empty), 14, Color.parseColor("#5F6368"), false);
+            MaterialTextView empty = networkText(getString(R.string.web_home_extension_network_empty), 14, Color.parseColor("#A3B3C6"), false);
             empty.setGravity(Gravity.CENTER);
             empty.setPadding(0, dp(22), 0, dp(22));
             binding.networkRows.addView(empty, new LinearLayoutCompat.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -752,7 +752,7 @@ public class WebHomeExtensionDebugDialog extends BaseAlertDialog implements Home
         row.setOrientation(LinearLayoutCompat.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(8), dp(6), dp(8), dp(6));
-        row.setBackgroundColor(entry == null ? Color.parseColor("#F5F6F7") : selected ? Color.parseColor("#DCEBFF") : entry.isError() ? Color.parseColor("#FFF1F1") : Color.WHITE);
+        row.setBackgroundColor(entry == null ? Color.parseColor("#182636") : selected ? Color.parseColor("#1F3144") : entry.isError() ? Color.parseColor("#2C1B22") : Color.parseColor("#131F2E"));
         row.addView(networkCell(entry == null ? "#" : String.valueOf(entry.id), 46, color(entry), entry == null));
         row.addView(networkCell(entry == null ? "Time" : entry.time, 104, color(entry), entry == null));
         row.addView(networkCell(entry == null ? "Type" : entry.displayKind(), 82, color(entry), entry == null));
@@ -779,7 +779,7 @@ public class WebHomeExtensionDebugDialog extends BaseAlertDialog implements Home
     }
 
     private MaterialTextView networkUrlCell(String value, boolean header) {
-        MaterialTextView view = networkText(value, 12, header ? Color.BLACK : Color.parseColor("#174EA6"), header);
+        MaterialTextView view = networkText(value, 12, header ? Color.parseColor("#E8EEF6") : Color.parseColor("#8CB7E6"), header);
         LinearLayoutCompat.LayoutParams params = new LinearLayoutCompat.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         view.setMinWidth(dp(620));
         view.setLayoutParams(params);
@@ -798,16 +798,16 @@ public class WebHomeExtensionDebugDialog extends BaseAlertDialog implements Home
     }
 
     private int color(NetworkEntry entry) {
-        if (entry == null) return Color.BLACK;
-        if (entry.isError()) return Color.parseColor("#B3261E");
-        if (entry.isPending()) return Color.parseColor("#5F6368");
-        return Color.parseColor("#202124");
+        if (entry == null) return Color.parseColor("#E8EEF6");
+        if (entry.isError()) return Color.parseColor("#E39097");
+        if (entry.isPending()) return Color.parseColor("#A3B3C6");
+        return Color.parseColor("#E8EEF6");
     }
 
     private int statusColor(NetworkEntry entry) {
-        if (entry == null) return Color.BLACK;
-        if (entry.isError()) return Color.parseColor("#B3261E");
-        if (entry.status >= 200 && entry.status < 400) return Color.parseColor("#137333");
+        if (entry == null) return Color.parseColor("#E8EEF6");
+        if (entry.isError()) return Color.parseColor("#E39097");
+        if (entry.status >= 200 && entry.status < 400) return Color.parseColor("#7FC29B");
         return color(entry);
     }
 

@@ -5,6 +5,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.Network;
+import android.net.NetworkRequest;
+import android.os.Build;
 
 import androidx.annotation.NonNull;
 
@@ -24,7 +26,10 @@ public class BootReceiver extends BroadcastReceiver {
     }
 
     private void registerCallback() {
-        ((ConnectivityManager) App.get().getSystemService(Context.CONNECTIVITY_SERVICE)).registerDefaultNetworkCallback(new Callback());
+        ConnectivityManager manager = (ConnectivityManager) App.get().getSystemService(Context.CONNECTIVITY_SERVICE);
+        Callback callback = new Callback();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) manager.registerDefaultNetworkCallback(callback);
+        else manager.registerNetworkCallback(new NetworkRequest.Builder().build(), callback);
     }
 
     static class Callback extends ConnectivityManager.NetworkCallback {

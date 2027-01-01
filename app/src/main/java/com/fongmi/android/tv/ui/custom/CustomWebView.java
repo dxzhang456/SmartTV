@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.net.Uri;
 import android.net.http.SslError;
+import android.os.Build;
 import android.text.TextUtils;
 import android.view.ViewGroup;
 import android.webkit.ConsoleMessage;
@@ -162,11 +163,17 @@ public class CustomWebView extends WebView implements DialogInterface.OnDismissL
 
             @Override
             public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
-                SpiderDebug.log("webview-parse", "render process gone didCrash=%s priority=%s", detail.didCrash(), detail.rendererPriorityAtExit());
+                SpiderDebug.log("webview-parse", "render process gone detail=%s", renderProcessDetail(detail));
                 stop(true);
                 return true;
             }
         };
+    }
+
+
+    private static String renderProcessDetail(RenderProcessGoneDetail detail) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return "unknown";
+        return detail.didCrash() + "/" + detail.rendererPriorityAtExit();
     }
 
     private WebChromeClient webChromeClient() {

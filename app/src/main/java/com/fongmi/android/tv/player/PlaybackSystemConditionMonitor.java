@@ -8,11 +8,13 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
+import android.net.NetworkRequest;
 import android.os.Build;
 import android.os.PowerManager;
 import android.os.SystemClock;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
@@ -187,7 +189,8 @@ public final class PlaybackSystemConditionMonitor {
         ConnectivityManager connectivity = connectivityManager;
         if (!networkCallbackRegistered && connectivity != null) {
             try {
-                connectivity.registerDefaultNetworkCallback(networkCallback);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) connectivity.registerDefaultNetworkCallback(networkCallback);
+                else connectivity.registerNetworkCallback(new NetworkRequest.Builder().build(), networkCallback);
                 networkCallbackRegistered = true;
             } catch (Throwable error) {
                 logFailure(session, "register-network-callback", error);
@@ -305,6 +308,7 @@ public final class PlaybackSystemConditionMonitor {
 
     private static PlaybackAutoContext.DataSaverState readDataSaver(
             PlaybackAutoContext.SessionToken session, ConnectivityManager manager) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return PlaybackAutoContext.DataSaverState.UNKNOWN;
         try {
             return PlaybackSystemConditionPolicy.dataSaverState(manager.getRestrictBackgroundStatus());
         } catch (Throwable error) {
@@ -408,6 +412,7 @@ public final class PlaybackSystemConditionMonitor {
         void close();
     }
 
+    @RequiresApi(Build.VERSION_CODES.Q)
     private static final class Api29Thermal {
 
         private Api29Thermal() {

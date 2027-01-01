@@ -1,5 +1,6 @@
 package com.fongmi.android.tv.player.karaoke;
 
+import android.os.Build;
 import android.text.Html;
 import android.net.Uri;
 import android.text.TextUtils;
@@ -667,7 +668,7 @@ public class KaraokeTrackRepository {
 
     static String html(String text) {
         if (TextUtils.isEmpty(text)) return "";
-        return Html.fromHtml(text, Html.FROM_HTML_MODE_LEGACY).toString().replace('\u00A0', ' ').replace('\u3000', ' ').trim();
+        return (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N ? Html.fromHtml(text, Html.FROM_HTML_MODE_LEGACY) : Html.fromHtml(text)).toString().replace('\u00A0', ' ').replace('\u3000', ' ').trim();
     }
 
     static String normalizeSearch(String value) {

@@ -5,17 +5,18 @@ import com.github.catvod.crawler.SpiderDebug;
 import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.FutureTask;
 
 public final class IsoPageCache implements RemoteIsoSource {
 
     public static final int DEFAULT_PAGE_SIZE = 4 * 1024 * 1024;
     public static final int DEFAULT_MAX_PAGES = 8;
 
-    private final Map<Long, CompletableFuture<byte[]>> pending = new LinkedHashMap<>();
+    private final Map<Long, FutureTask<byte[]>> pending = new LinkedHashMap<>();
     private final LinkedHashMap<Long, byte[]> pages;
     private final ExecutorService prefetch;
     private final RemoteIsoSource source;
@@ -70,7 +71,7 @@ public final class IsoPageCache implements RemoteIsoSource {
     }
 
     private byte[] page(long index) throws IOException {
-        CompletableFuture<byte[]> future;
+        FutureTask<byte[]> task;
         boolean owner = false;
         synchronized (this) {
             byte[] cached = pages.get(index);
@@ -79,41 +80,39 @@ public final class IsoPageCache implements RemoteIsoSource {
                 return cached;
             }
             misses++;
-            future = pending.get(index);
-            if (future == null) {
-                future = new CompletableFuture<>();
-                pending.put(index, future);
+            task = pending.get(index);
+            if (task == null) {
+                task = new FutureTask<>(() -> load(index));
+                pending.put(index, task);
                 owner = true;
             }
         }
-        if (owner) {
-            try {
-                byte[] loaded = load(index);
+        if (owner) task.run();
+        try {
+            byte[] loaded = task.get();
+            if (owner) {
                 synchronized (this) {
                     pages.put(index, loaded);
                     pending.remove(index);
                 }
-                future.complete(loaded);
                 logStats();
-                return loaded;
-            } catch (Throwable e) {
-                synchronized (this) {
-                    pending.remove(index);
-                }
-                future.completeExceptionally(e);
-                if (e instanceof IOException io) throw io;
-                throw new IOException(e);
             }
-        }
-        try {
-            return future.get();
+            return loaded;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new IOException("ISO page wait interrupted", e);
         } catch (ExecutionException e) {
+            synchronized (this) {
+                pending.remove(index);
+            }
             Throwable cause = e.getCause();
             if (cause instanceof IOException io) throw io;
             throw new IOException(cause);
+        } catch (CancellationException e) {
+            synchronized (this) {
+                pending.remove(index);
+            }
+            throw new IOException(e);
         }
     }
 

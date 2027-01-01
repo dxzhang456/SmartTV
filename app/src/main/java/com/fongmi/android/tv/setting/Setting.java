@@ -399,7 +399,7 @@ public class Setting {
         Configuration config = new Configuration(res.getConfiguration());
         Locale locale = Locale.forLanguageTag(language);
         config.setLocale(locale);
-        config.setLocales(new LocaleList(locale));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) config.setLocales(new LocaleList(locale));
         res.updateConfiguration(config, res.getDisplayMetrics());
     }
 
@@ -427,7 +427,7 @@ public class Setting {
         Locale locale = Locale.forLanguageTag(language);
         Configuration config = new Configuration(context.getResources().getConfiguration());
         config.setLocale(locale);
-        config.setLocales(new LocaleList(locale));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) config.setLocales(new LocaleList(locale));
         return context.createConfigurationContext(config);
     }
 
@@ -456,7 +456,7 @@ public class Setting {
         if (scale == DisplaySettings.UI_SCALE_FOLLOW_SYSTEM) return context;
         Configuration config = new Configuration(context.getResources().getConfiguration());
         DisplayMetrics metrics = context.getResources().getDisplayMetrics();
-        int stableDensity = DisplayMetrics.DENSITY_DEVICE_STABLE > 0 ? DisplayMetrics.DENSITY_DEVICE_STABLE : metrics.densityDpi;
+        int stableDensity = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && DisplayMetrics.DENSITY_DEVICE_STABLE > 0 ? DisplayMetrics.DENSITY_DEVICE_STABLE : metrics.densityDpi;
         int densityDpi = Math.max(DisplayMetrics.DENSITY_LOW, Math.round(stableDensity * DisplaySettings.uiScaleFactor(scale)));
         config.densityDpi = densityDpi;
         config.fontScale = 1.0f;

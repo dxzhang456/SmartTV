@@ -304,11 +304,14 @@ public final class ExternalFont {
     }
 
     private static String sanitizeStem(String stem) {
-        return stem.codePoints()
-                .limit(MAX_FILE_NAME_CODE_POINTS)
-                .map(ExternalFont::sanitizeCodePoint)
-                .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append)
-                .toString();
+        StringBuilder sb = new StringBuilder(stem.length());
+        int count = 0;
+        for (int i = 0; i < stem.length() && count < MAX_FILE_NAME_CODE_POINTS; count++) {
+            int codePoint = stem.codePointAt(i);
+            sb.appendCodePoint(sanitizeCodePoint(codePoint));
+            i += Character.charCount(codePoint);
+        }
+        return sb.toString();
     }
 
     private static int sanitizeCodePoint(int codePoint) {

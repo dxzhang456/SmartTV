@@ -1765,6 +1765,7 @@ public final class MpvPlayer extends SimpleBasePlayer implements MPVLib.EventObs
     }
 
     private void requestSurfaceFrameRate(Surface target, float rate, int compatibility, int strategy) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return;
         if (target == lastFrameRateSurface
                 && Math.abs(rate - lastRequestedFrameRate) <= FRAME_RATE_REQUEST_EPSILON
                 && compatibility == lastFrameRateCompatibility

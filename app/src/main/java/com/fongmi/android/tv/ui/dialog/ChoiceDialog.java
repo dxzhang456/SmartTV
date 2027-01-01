@@ -193,7 +193,7 @@ public final class ChoiceDialog extends DialogFragment {
 
         MaterialTextView titleView = new MaterialTextView(requireContext());
         titleView.setText(title);
-        titleView.setTextColor(Color.parseColor("#202124"));
+        titleView.setTextColor(Color.parseColor("#E8EEF6"));
         titleView.setTextSize(18);
         titleView.setGravity(Gravity.CENTER_VERTICAL);
         titleView.setSingleLine(false);
@@ -208,7 +208,7 @@ public final class ChoiceDialog extends DialogFragment {
     private void addMessage(LinearLayout root) {
         MaterialTextView messageView = new MaterialTextView(requireContext());
         messageView.setText(message);
-        messageView.setTextColor(Color.parseColor("#5F6368"));
+        messageView.setTextColor(Color.parseColor("#A3B3C6"));
         messageView.setTextSize(14);
         messageView.setLineSpacing(dp(2), 1f);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -274,16 +274,16 @@ public final class ChoiceDialog extends DialogFragment {
 
     private void styleItem(MaterialButton button, int position) {
         if (!itemEnabled(position)) {
-            button.setTextColor(ColorStateList.valueOf(Color.parseColor("#9AA0A6")));
-            button.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#F1F3F4")));
-            button.setStrokeColor(ColorStateList.valueOf(Color.parseColor("#E0E0E0")));
+            button.setTextColor(ColorStateList.valueOf(Color.parseColor("#74879C")));
+            button.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#182636")));
+            button.setStrokeColor(ColorStateList.valueOf(Color.parseColor("#1D2B3A")));
             return;
         }
         boolean on = itemSelected(position);
         boolean focused = button.isFocused();
-        int text = on || focused ? Color.parseColor("#174EA6") : Color.parseColor("#202124");
-        int bg = on || focused ? Color.parseColor("#E8F0FE") : Color.WHITE;
-        int stroke = on || focused ? Color.parseColor("#1A73E8") : Color.parseColor("#DADCE0");
+        int text = on || focused ? Color.parseColor("#8CB7E6") : Color.parseColor("#E8EEF6");
+        int bg = on || focused ? Color.parseColor("#1F3144") : Color.parseColor("#182636");
+        int stroke = on || focused ? Color.parseColor("#2C6BA8") : Color.parseColor("#28394C");
         button.setTextColor(ColorStateList.valueOf(text));
         button.setBackgroundTintList(ColorStateList.valueOf(bg));
         button.setStrokeColor(ColorStateList.valueOf(stroke));

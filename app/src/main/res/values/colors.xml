@@ -2,11 +2,37 @@
 
     <color name="transparent">#00000000</color>
     <color name="black">#000000</color>
-    <color name="startup_background">#032B51</color>
-    <color name="theme_green">#43A047</color>
-    <color name="theme_green_dark">#2E7D32</color>
-    <color name="theme_green_light">#C8E6C9</color>
-    <color name="theme_green_surface">#F1F8E9</color>
+    <color name="startup_background">#0B1622</color>
+
+    <!-- Smart 主题调色板：取自 smart.png，压暗并降低饱和，突出层次与质感 -->
+    <color name="smart_bg">#0B1622</color>
+    <color name="smart_surface">#131F2E</color>
+    <color name="smart_surface_raised">#182636</color>
+    <color name="smart_surface_high">#1F3144</color>
+    <color name="smart_field_bg">#15222F</color>
+    <color name="smart_stroke">#28394C</color>
+    <color name="smart_stroke_soft">#1D2B3A</color>
+    <color name="smart_accent">#3C7FBF</color>
+    <color name="smart_accent_strong">#2C6BA8</color>
+    <color name="smart_accent_text">#8CB7E6</color>
+    <color name="smart_on_accent">#071018</color>
+    <color name="smart_text_primary">#E8EEF6</color>
+    <color name="smart_text_secondary">#A3B3C6</color>
+    <color name="smart_text_hint">#74879C</color>
+    <color name="smart_danger">#C04850</color>
+    <color name="smart_danger_text">#E39097</color>
+    <color name="smart_danger_surface">#2C1B22</color>
+    <color name="smart_success_text">#7FC29B</color>
+    <color name="smart_success_surface">#182A22</color>
+    <color name="smart_warning_text">#D8B072</color>
+    <color name="smart_warning_surface">#2C2418</color>
+
+    <!-- 旧版绿色令牌保留名称，统一指向 Smart 调色板 -->
+    <color name="theme_green">@color/smart_accent</color>
+    <color name="theme_green_dark">@color/smart_accent_strong</color>
+    <color name="theme_green_light">@color/smart_surface_high</color>
+    <color name="theme_green_surface">@color/smart_surface_raised</color>
+
     <color name="black_05">#0D000000</color>
     <color name="black_10">#1A000000</color>
     <color name="black_15">#26000000</color>
@@ -19,7 +45,7 @@
     <color name="black_80">#CC000000</color>
     <color name="black_90">#E6000000</color>
     <color name="white">#FFFFFF</color>
-    <color name="exit_confirm_secondary_text">#99FFFFFF</color>
+    <color name="exit_confirm_secondary_text">@color/smart_text_secondary</color>
     <color name="white_05">#0DFFFFFF</color>
     <color name="white_15">#26FFFFFF</color>
     <color name="white_10">#1AFFFFFF</color>

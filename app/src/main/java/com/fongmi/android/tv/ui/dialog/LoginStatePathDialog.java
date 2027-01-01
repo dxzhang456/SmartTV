@@ -447,7 +447,7 @@ public class LoginStatePathDialog extends BaseAlertDialog {
         container.setPadding(ResUtil.dp2px(20), ResUtil.dp2px(8), ResUtil.dp2px(20), 0);
         TextView label = new TextView(requireContext());
         label.setText(preview.getPath());
-        label.setTextColor(Color.parseColor("#5F6368"));
+        label.setTextColor(Color.parseColor("#A3B3C6"));
         label.setTextSize(12);
         label.setSingleLine(true);
         label.setEllipsize(TextUtils.TruncateAt.MIDDLE);
@@ -455,7 +455,7 @@ public class LoginStatePathDialog extends BaseAlertDialog {
         if (preview.isTruncated() || !preview.isEditable()) {
             TextView meta = new TextView(requireContext());
             meta.setText(preview.isTruncated() ? R.string.login_state_preview_truncated : R.string.login_state_preview_readonly);
-            meta.setTextColor(Color.parseColor("#8A4B00"));
+            meta.setTextColor(Color.parseColor("#D8B072"));
             meta.setTextSize(12);
             meta.setPadding(0, ResUtil.dp2px(6), 0, 0);
             container.addView(meta, new LinearLayoutCompat.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -509,9 +509,9 @@ public class LoginStatePathDialog extends BaseAlertDialog {
 
     private GradientDrawable editorBackground() {
         GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(Color.parseColor("#F8FAFD"));
+        drawable.setColor(Color.parseColor("#131F2E"));
         drawable.setCornerRadius(ResUtil.dp2px(8));
-        drawable.setStroke(1, Color.parseColor("#DADCE0"));
+        drawable.setStroke(1, Color.parseColor("#28394C"));
         return drawable;
     }
 
@@ -576,15 +576,15 @@ public class LoginStatePathDialog extends BaseAlertDialog {
 
     private int stateColor(Row row) {
         String path = row.item.getPath();
-        if (isMissing(path)) return Color.parseColor("#B3261E");
-        if (isPending(path) || (row.item.isDir() && hasPendingChild(path))) return Color.parseColor("#B06000");
-        return Color.parseColor("#174EA6");
+        if (isMissing(path)) return Color.parseColor("#E39097");
+        if (isPending(path) || (row.item.isDir() && hasPendingChild(path))) return Color.parseColor("#D8B072");
+        return Color.parseColor("#8CB7E6");
     }
 
     private int nameColor(Row row) {
-        if (isPending(row.item.getPath()) || (row.item.isDir() && hasPendingChild(row.item.getPath()))) return Color.parseColor("#8A4B00");
-        if (isMissing(row.item.getPath())) return Color.parseColor("#B3261E");
-        return Color.parseColor("#202124");
+        if (isPending(row.item.getPath()) || (row.item.isDir() && hasPendingChild(row.item.getPath()))) return Color.parseColor("#D8B072");
+        if (isMissing(row.item.getPath())) return Color.parseColor("#E39097");
+        return Color.parseColor("#E8EEF6");
     }
 
     private int iconFor(LoginStateSync.TreeItem item) {
@@ -755,7 +755,7 @@ public class LoginStatePathDialog extends BaseAlertDialog {
         @Override
         public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             TextView text = new TextView(parent.getContext());
-            text.setTextColor(Color.parseColor("#202124"));
+            text.setTextColor(Color.parseColor("#E8EEF6"));
             text.setTextSize(12);
             text.setTypeface(Typeface.MONOSPACE);
             text.setLineSpacing(0, 1.08f);

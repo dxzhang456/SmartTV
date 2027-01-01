@@ -15,7 +15,7 @@ import com.fongmi.android.tv.service.PlaybackService;
 import com.google.gson.JsonObject;
 
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 
 import fi.iki.elonen.NanoHTTPD.IHTTPSession;
@@ -32,8 +32,8 @@ public class Media implements Process {
     public Response doResponse(IHTTPSession session, String url, Map<String, String> files) {
         PlaybackService service = Server.get().getService();
         if (service == null) return Nano.ok("{}");
-        CompletableFuture<String> future = new CompletableFuture<>();
-        App.post(() -> future.complete(build(service.player()).toString()));
+        FutureTask<String> future = new FutureTask<>(() -> build(service.player()).toString());
+        App.post(future);
         try {
             // A busy or blocked main thread must not park this NanoHTTPD worker forever.
             return Nano.ok(future.get(2, TimeUnit.SECONDS));

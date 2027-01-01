@@ -56,12 +56,12 @@ import java.util.Map;
 
 public final class PanNetworkDiagnosticDialog extends DialogFragment implements PanNetworkDiagnosticRunner.Listener {
 
-    private static final int BLUE = Color.rgb(26, 115, 232);
-    private static final int BLUE_DARK = Color.rgb(23, 78, 166);
-    private static final int TEXT = Color.rgb(32, 33, 36);
+    private static final int BLUE = Color.rgb(30, 111, 208);
+    private static final int BLUE_DARK = Color.rgb(111, 177, 255);
+    private static final int TEXT = Color.rgb(241, 246, 253);
     private static final int SECONDARY = Color.rgb(95, 99, 104);
-    private static final int BORDER = Color.rgb(218, 220, 224);
-    private static final int SURFACE = Color.rgb(248, 249, 250);
+    private static final int BORDER = Color.rgb(44, 81, 130);
+    private static final int SURFACE = Color.rgb(16, 41, 76);
     private static final int SUCCESS = Color.rgb(24, 128, 56);
     private static final int WARNING = Color.rgb(180, 93, 0);
     private PlayerManager player;
@@ -110,7 +110,7 @@ public final class PanNetworkDiagnosticDialog extends DialogFragment implements 
         runner = new PanNetworkDiagnosticRunner();
         root = vertical(0);
         root.setPadding(dp(Util.isLeanback() ? 24 : 18), dp(Util.isLeanback() ? 20 : 16), dp(Util.isLeanback() ? 24 : 18), dp(Util.isLeanback() ? 18 : 14));
-        root.setBackground(round(Color.WHITE, 18, 0, Color.TRANSPARENT));
+        root.setBackground(round(Color.parseColor("#131F2E"), 18, 0, Color.TRANSPARENT));
         addHeader();
         contentScroll = new ScrollView(requireContext());
         contentScroll.setFillViewport(false);
@@ -339,7 +339,7 @@ public final class PanNetworkDiagnosticDialog extends DialogFragment implements 
         input.setSelectAllOnFocus(true);
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(3)});
-        input.setBackground(round(Color.WHITE, 8, 1, BORDER));
+        input.setBackground(round(Color.parseColor("#182636"), 8, 1, BORDER));
         input.setContentDescription(description);
         input.setFocusable(true);
         input.setFocusableInTouchMode(true);
@@ -356,7 +356,7 @@ public final class PanNetworkDiagnosticDialog extends DialogFragment implements 
         chip.setMinimumHeight(dp(Util.isLeanback() ? 40 : 48));
         chip.setTextSize(Util.isLeanback() ? 13 : 14);
         chip.setTextColor(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked}, new int[]{}}, new int[]{Color.WHITE, BLUE_DARK}));
-        chip.setChipBackgroundColor(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked}, new int[]{}}, new int[]{BLUE, Color.WHITE}));
+        chip.setChipBackgroundColor(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked}, new int[]{}}, new int[]{BLUE, Color.parseColor("#182636")}));
         chip.setChipStrokeColor(ColorStateList.valueOf(Color.rgb(138, 180, 248)));
         chip.setChipStrokeWidth(dp(1));
         chip.setContentDescription(value + "线程");
@@ -903,14 +903,14 @@ public final class PanNetworkDiagnosticDialog extends DialogFragment implements 
         button.setFocusable(true);
         button.setFocusableInTouchMode(Util.isLeanback());
         button.setTextColor(ColorStateList.valueOf(primary ? Color.WHITE : BLUE_DARK));
-        button.setBackgroundTintList(ColorStateList.valueOf(primary ? BLUE : Color.WHITE));
+        button.setBackgroundTintList(ColorStateList.valueOf(primary ? BLUE : Color.parseColor("#182636")));
         button.setStrokeColor(ColorStateList.valueOf(primary ? BLUE : Color.rgb(138, 180, 248)));
         button.setStrokeWidth(dp(1));
         button.setOnFocusChangeListener((v, focused) -> {
             v.animate().scaleX(focused ? 1.035f : 1f).scaleY(focused ? 1.035f : 1f).setDuration(100).start();
             if (!primary) {
                 button.setTextColor(ColorStateList.valueOf(focused ? Color.WHITE : BLUE_DARK));
-                button.setBackgroundTintList(ColorStateList.valueOf(focused ? BLUE : Color.WHITE));
+                button.setBackgroundTintList(ColorStateList.valueOf(focused ? BLUE : Color.parseColor("#182636")));
             }
         });
         button.setOnClickListener(listener);

@@ -3,6 +3,7 @@ package com.fongmi.android.tv.service;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.os.Binder;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 
@@ -225,8 +226,10 @@ public class PlaybackService extends MediaLibraryService implements MediaLibrary
         session = null;
     }
 
+    @SuppressWarnings("deprecation")
     private void removeForeground() {
-        stopForeground(STOP_FOREGROUND_REMOVE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) stopForeground(STOP_FOREGROUND_REMOVE);
+        else stopForeground(true);
     }
 
     private void saveProgress() {

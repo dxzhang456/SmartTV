@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.View;
@@ -329,6 +330,12 @@ public class HomeWebController {
         });
     }
 
+
+    private static String renderProcessDetail(RenderProcessGoneDetail detail) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return "unknown";
+        return detail.didCrash() + "/" + detail.rendererPriorityAtExit();
+    }
+
     private void recreateWebView() {
         ViewGroup parent = webView.getParent() instanceof ViewGroup ? (ViewGroup) webView.getParent() : null;
         if (parent == null) return;
@@ -480,7 +487,7 @@ public class HomeWebController {
 
             @Override
             public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
-                SpiderDebug.log("webhome-webview", "render process gone didCrash=%s priority=%s", detail.didCrash(), detail.rendererPriorityAtExit());
+                SpiderDebug.log("webhome-webview", "render process gone detail=%s", renderProcessDetail(detail));
                 recreateWebView();
                 if (!TextUtils.isEmpty(homePage)) {
                     refreshTrust();

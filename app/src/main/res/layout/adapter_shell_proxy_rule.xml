@@ -13,9 +13,9 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:hint="@string/setting_proxy_hosts"
-        app:boxBackgroundColor="@color/white"
+        app:boxBackgroundColor="@color/smart_field_bg"
         app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-        app:hintTextColor="#5F6368">
+        app:hintTextColor="@color/smart_text_secondary">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/hosts"
@@ -27,8 +27,8 @@
             android:scrollHorizontally="true"
             android:selectAllOnFocus="false"
             android:maxLines="1"
-            android:textColor="@color/black"
-            android:textColorHint="#666666" />
+            android:textColor="@color/smart_text_primary"
+            android:textColorHint="@color/smart_text_hint" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -38,9 +38,9 @@
         android:layout_marginStart="8dp"
         android:layout_weight="1"
         android:hint="@string/setting_proxy_rule_url"
-        app:boxBackgroundColor="@color/white"
+        app:boxBackgroundColor="@color/smart_field_bg"
         app:boxStrokeColor="@color/dialog_outlined_button_stroke"
-        app:hintTextColor="#5F6368">
+        app:hintTextColor="@color/smart_text_secondary">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/url"
@@ -52,8 +52,8 @@
             android:scrollHorizontally="true"
             android:selectAllOnFocus="false"
             android:maxLines="1"
-            android:textColor="@color/black"
-            android:textColorHint="#666666" />
+            android:textColor="@color/smart_text_primary"
+            android:textColorHint="@color/smart_text_hint" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -66,7 +66,7 @@
         android:contentDescription="@string/setting_delete"
         android:padding="8dp"
         android:src="@drawable/ic_action_delete"
-        app:tint="#C5221F" />
+        app:tint="@color/smart_danger_text" />
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/drag"
@@ -76,6 +76,6 @@
         android:background="?attr/selectableItemBackgroundBorderless"
         android:padding="8dp"
         android:src="@drawable/ic_action_drag"
-        app:tint="#5F6368" />
+        app:tint="@color/smart_text_secondary" />
 
 </androidx.appcompat.widget.LinearLayoutCompat>
