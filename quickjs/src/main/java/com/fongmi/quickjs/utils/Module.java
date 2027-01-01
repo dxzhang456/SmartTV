@@ -8,6 +8,9 @@ import com.github.catvod.utils.Asset;
 
 public class Module {
 
+    /** 空模块的伪协议前缀：裸模块名没有对应实现时用它顶上，避免把 404 页面当 JS 编译。 */
+    public static final String EMPTY = "empty://";
+
     private static final int MAX_SIZE = 50;
     private final LruCache<String, String> cache;
 
@@ -17,6 +20,16 @@ public class Module {
 
     public static Module get() {
         return Loader.INSTANCE;
+    }
+
+    /**
+     * 裸模块名（既没有协议，也不是相对/绝对路径），例如 drpy 源里的 {@code import "catvod"}。
+     * 这类名字按 URI 规则相对解析会变成一个源站上并不存在的地址。
+     */
+    public static boolean isBare(String name) {
+        if (TextUtils.isEmpty(name)) return false;
+        return !name.startsWith("http") && !name.startsWith("assets") && !name.startsWith("lib/")
+                && !name.startsWith(".") && !name.startsWith("/") && !name.contains("://");
     }
 
     public String fetch(String name) {

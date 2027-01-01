@@ -165,11 +165,16 @@ public class Spider extends com.github.catvod.crawler.Spider {
         ctx.setModuleLoader(new QuickJSContext.BytecodeModuleLoader() {
             @Override
             public String moduleNormalizeName(String baseModuleName, String moduleName) {
+                // 裸模块名交给空模块处理：相对解析会请求到源站上不存在的地址，取回 404 的 HTML 后
+                // 编译会抛 "unexpected token in expression: '<'"，整个爬虫初始化随之失败。
+                // 源自己会判断导入结果为空后走回退分支（例如 dual.js 的 ./catvod.js 垫片）。
+                if (Module.isBare(moduleName)) return Module.EMPTY + moduleName;
                 return UriUtil.resolve(baseModuleName, moduleName);
             }
 
             @Override
             public byte[] getModuleBytecode(String moduleName) {
+                if (moduleName.startsWith(Module.EMPTY)) return ctx.compileModule("", moduleName);
                 return ctx.compileModule(Module.get().fetch(moduleName), moduleName);
             }
         });

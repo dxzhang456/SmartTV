@@ -8,6 +8,7 @@ import com.fongmi.android.tv.utils.Download;
 import com.fongmi.android.tv.utils.UrlUtil;
 import com.github.catvod.crawler.Spider;
 import com.github.catvod.crawler.SpiderDebug;
+import com.github.catvod.crawler.SpiderApi;
 import com.github.catvod.crawler.SpiderNull;
 import com.github.catvod.utils.Path;
 import com.github.catvod.utils.Util;
@@ -27,6 +28,8 @@ import java.util.zip.ZipFile;
 import dalvik.system.DexClassLoader;
 
 public class JarLoader {
+
+    private static final SpiderApi SHARED_API = new SpiderApi();
 
     private final ConcurrentHashMap<String, DexClassLoader> loaders;
     private final ConcurrentHashMap<String, Method> methods;
@@ -114,7 +117,9 @@ public class JarLoader {
             if (asset) {
                 File file = Download.create(jar, Path.jar(jar)).get();
                 if (Path.exists(file) && (hash.isEmpty() || verify(file, hashType, hash))) load(key, file);
-            } else if (jar.startsWith("https")) {
+            } else if (jar.startsWith("http")) {
+                // 局域网源常用明文 http 分发 jar：配置里钉了 md5/sha256 且校验通过就允许加载。
+                // 没有校验值的明文 jar 仍然拒绝，这是「一律拒绝」改动之前的原始判定。
                 if (hash.isEmpty()) {
                     SpiderDebug.log("jar", "rejected remote jar without ;sha256;/;md5; key=%s url=%s", key, jar);
                     return;
@@ -145,8 +150,6 @@ public class JarLoader {
                     return;
                 }
                 load(key, file);
-            } else if (jar.startsWith("http")) {
-                SpiderDebug.log("jar", "rejected cleartext http jar key=%s url=%s", key, jar);
             } else {
                 SpiderDebug.log("jar", "skipped unrecognized jar key=%s url=%s", key, jar);
             }
@@ -209,6 +212,9 @@ public class JarLoader {
             Spider spider = (Spider) loader.loadClass("com.github.catvod.spider." + api.split("csp_")[1]).newInstance();
             spider.siteKey = key;
             spider.init(App.get(), ext);
+            // jar 里的源（XBPQ 一类）把 SpiderApi 存在字段里，日志/批量请求/本机地址都靠它；
+            // 不注入的话它们内部会 NPE 或直接判为失败。
+            spider.initApi(SHARED_API);
             return spider;
         } catch (Throwable e) {
             SpiderDebug.log(e);

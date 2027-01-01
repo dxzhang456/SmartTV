@@ -1,0 +1,29 @@
+{
+  "buildFiles": [
+    "C:\\dx\\dxprojects\\webtv\\pymod\\src\\main\\cpp\\CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "C:\\dx\\android-sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+      "-C",
+      "C:\\dx\\dxprojects\\webtv\\pymod\\.cxx\\Debug\\4i4x3a6g\\arm64-v8a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "C:\\dx\\android-sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+    "-C",
+    "C:\\dx\\dxprojects\\webtv\\pymod\\.cxx\\Debug\\4i4x3a6g\\arm64-v8a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "pymod::@6890427a1f51a3e7e1df": {
+      "artifactName": "pymod",
+      "abi": "arm64-v8a",
+      "output": "C:\\dx\\dxprojects\\webtv\\pymod\\build\\intermediates\\cxx\\Debug\\4i4x3a6g\\obj\\arm64-v8a\\libpymod.so",
+      "runtimeFiles": [
+        "C:\\dx\\dxprojects\\webtv\\pymod\\src\\main\\jniLibs\\arm64-v8a\\libpython3.8.so"
+      ]
+    }
+  }
+}

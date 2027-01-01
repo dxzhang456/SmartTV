@@ -1,5 +1,6 @@
 package com.github.catvod.crawler;
 
+import android.app.Activity;
 import android.content.Context;
 
 import com.github.catvod.net.OkHttp;
@@ -28,6 +29,15 @@ public abstract class Spider {
 
     public void init(Context context, String extend) throws Exception {
         init(context);
+    }
+
+    /** jar 里的源会覆写它，宿主创建完 spider 后必须调用一次，否则它们拿不到 api 实例。 */
+    public void initApi(SpiderApi api) {
+    }
+
+    /** jar 里的源（例如网页解析类）会用它拿宿主 Activity 起 WebView。 */
+    public Activity getActivity() {
+        return SpiderApi.activity();
     }
 
     public String homeContent(boolean filter) throws Exception {

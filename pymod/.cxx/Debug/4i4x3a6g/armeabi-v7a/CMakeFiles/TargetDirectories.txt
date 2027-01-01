@@ -1,0 +1,3 @@
+C:/dx/dxprojects/webtv/pymod/.cxx/Debug/4i4x3a6g/armeabi-v7a/CMakeFiles/pymod.dir
+C:/dx/dxprojects/webtv/pymod/.cxx/Debug/4i4x3a6g/armeabi-v7a/CMakeFiles/edit_cache.dir
+C:/dx/dxprojects/webtv/pymod/.cxx/Debug/4i4x3a6g/armeabi-v7a/CMakeFiles/rebuild_cache.dir

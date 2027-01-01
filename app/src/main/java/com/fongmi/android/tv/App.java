@@ -25,7 +25,9 @@ import com.fongmi.android.tv.utils.Notify;
 import com.fongmi.android.tv.utils.PreviousProcessExitLogger;
 import com.fongmi.android.tv.utils.EpgReminder;
 import com.fongmi.hook.Hook;
+import com.github.catvod.Proxy;
 import com.github.catvod.crawler.DebugLogStore;
+import com.github.catvod.crawler.SpiderApi;
 import com.github.catvod.crawler.SpiderDebug;
 import com.github.catvod.Init;
 import com.github.catvod.utils.Prefers;
@@ -109,8 +111,32 @@ public class App extends Application implements Application.ActivityLifecycleCal
         Notify.createChannel();
         EpgReminder.createChannel();
         ProxySetting.apply();
+        installSpiderApi();
         registerActivityLifecycleCallbacks(this);
         post(this::startBackgroundServices, 1200);
+    }
+
+    /**
+     * spider.jar 的源（XBPQ 一类）通过 SpiderApi 拿本机服务地址、端口与 Activity，
+     * 网页解析也会拼在本机地址上。这里把壳子的实现接进去，缺失的话它们会直接失败。
+     */
+    private void installSpiderApi() {
+        SpiderApi.install(new SpiderApi.Host() {
+            @Override
+            public String address(boolean local) {
+                return Server.get().getAddress(local);
+            }
+
+            @Override
+            public String port() {
+                return String.valueOf(Proxy.getPort());
+            }
+
+            @Override
+            public Activity activity() {
+                return App.activity();
+            }
+        });
     }
 
     private void startBackgroundServices() {

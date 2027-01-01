@@ -31,10 +31,16 @@
 -dontwarn org.eclipse.jgit.**
 -keep class org.eclipse.jgit.** { *; }
 
+# Python 运行时（pymod）：native 方法通过 JNI 名字查找，不能被混淆/裁剪
+-keep class com.fongmi.chaquo.** { *; }
+-dontwarn com.fongmi.chaquo.**
+
 # CatVod
 -keep class com.github.catvod.Proxy { *; }
 -keep class com.github.catvod.crawler.** { *; }
 -keep class * extends com.github.catvod.crawler.Spider
+# spider.jar 里的 AnimeHuazi 会调用它，但 jar 自身缺这个类，只能由宿主补（纯反射调用，R8 看不到引用）
+-keep class com.github.catvod.spider.AppFQ { public static java.util.HashMap b(); }
 
 # Jianpian
 -keep class com.p2p.** { *; }

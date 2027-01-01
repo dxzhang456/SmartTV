@@ -1,6 +1,10 @@
 package com.fongmi.android.tv.api.loader;
 
+import android.text.TextUtils;
+
 import com.fongmi.android.tv.App;
+import com.fongmi.android.tv.api.config.VodConfig;
+import com.fongmi.android.tv.utils.UrlUtil;
 import com.fongmi.chaquo.Loader;
 import com.github.catvod.crawler.Spider;
 import com.github.catvod.crawler.SpiderDebug;
@@ -33,7 +37,7 @@ public class PyLoader {
     public Spider getSpider(String key, String api, String ext) {
         return spiders.computeIfAbsent(key, k -> {
             try {
-                Spider spider = loader.spider(api);
+                Spider spider = loader.spider(resolve(api));
                 spider.siteKey = key;
                 spider.init(App.get(), ext);
                 return spider;
@@ -42,6 +46,13 @@ public class PyLoader {
                 return new SpiderNull();
             }
         });
+    }
+
+    /** 配置里的 python 源常写成 ./py/xxx.py，运行时只能按地址取源码，这里按配置地址补全。 */
+    private static String resolve(String api) {
+        if (TextUtils.isEmpty(api) || api.startsWith("http") || api.startsWith("assets") || api.startsWith("file")) return api;
+        String base = VodConfig.getUrl();
+        return TextUtils.isEmpty(base) ? api : UrlUtil.resolve(base, api);
     }
 
     public Object[] proxy(Map<String, String> params) throws Exception {

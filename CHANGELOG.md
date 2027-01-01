@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.3 — 修复 Android 6 上 js 源（含豆瓣）全部失效
+
+电视是 Android 6.0.1（API 23）。日志里的 `NoClassDefFoundError: Ljava/util/concurrent/CompletableFuture;` 出自本项目的 `com.fongmi.quickjs.utils.Async`，不是 spider.jar：jar 的 dex 里根本没有这个类名。`CompletableFuture` 是 API 24 才进平台的类，core library desugaring（desugar_jdk_libs）并不回填它——APK 里只有 `j$.util.concurrent.ConcurrentHashMap` 一类，没有 `j$.util.concurrent.CompletableFuture`。于是 `Async.<init>` 在 API 23 上一构造就抛错，经过它的每一次 js 调用（`com.fongmi.quickjs.crawler.Spider` 的 init/home/search/detail/play）全部失败。
+
+- 现象：所有 `api` 为 `.js` 的源（豆瓣等）首页空白、搜不到结果，`home: empty response len=0`。
+- 改法：`Async` 改用 `CountDownLatch` 自实现「一次性完成、可等待、可携带异常」的结果载体，并让它实现 `java.util.concurrent.Future<Object>`，对外的 `run(...)` / `get()` 用法与语义保持不变。`CountDownLatch` 自 API 1 就有，Android 6 上可用。
+- 补上 spider.jar 期望的宿主接口，让依赖它们的 jar 源不再在建实例时就崩：新增 `com.github.catvod.crawler.SpiderApi`（log / multiReq / getAddress / getPort / webParse）与 `Spider.initApi()`、`Spider.getActivity()`，由 `JarLoader` 在 init 后注入，App 启动时安装地址/端口/Activity 来源。`multiReq` 是并发批量请求（返回带 content 的 JSON 数组，与上游一致）；`webParse` 需要 WebView 的 `/webparse/` 路由，本壳子没有，明确降级返回空串并记日志。
+- 补 `com.github.catvod.spider.AppFQ.b()`：jar 里的 `AnimeHuazi` 调用它取请求头，而这个 jar 自身没有该类（配置里确有 `csp_AnimeHuazi` 站点），宿主补一份最小请求头即可恢复；R8 规则里保留该类。
+- 另外两例日志里的报错核实后不属于本项目的 bug：`Failed resolution of: Lcom/github/catvod/spider/AppFQ;` 是发行版 spider.jar 内部悬空引用（jar 的 2307 个类中没有这个类，配置里也没有任何 `csp_AppFQ` 站点）；`org.json.JSONException: Value <html>` 是源站返回 HTML 而不是 JSON（源侧被拦截或地址失效）。
+- 版本号 1.0.3（versionCode 735）。
+
 ## 1.0.2 — 主页默认壁纸换新
 
 - 主页默认壁纸（WALL_GREEN 对应的 wallpaper_1）由绿色虚化图换成深藏青主题渐变图：电视端 1920x1080、手机端 1080x1920，WebP 体积约 15.6 KB / 13.0 KB。

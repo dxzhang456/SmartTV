@@ -1,0 +1,7 @@
+# ninja log v5
+0	399	8205235345317683	CMakeFiles/pymod.dir/pymod.c.o	9e7dd419be0318b8
+401	471	8205235346014681	C:/dx/dxprojects/webtv/pymod/build/intermediates/cxx/Debug/4i4x3a6g/obj/arm64-v8a/libpymod.so	591c280d1da04235
+17	1672	8205243589631638	CMakeFiles/pymod.dir/pymod.c.o	9e7dd419be0318b8
+1672	2181	8205243594803044	C:/dx/dxprojects/webtv/pymod/build/intermediates/cxx/Debug/4i4x3a6g/obj/arm64-v8a/libpymod.so	591c280d1da04235
+22	483	8205244396158511	CMakeFiles/pymod.dir/pymod.c.o	9e7dd419be0318b8
+483	559	8205244396934546	C:/dx/dxprojects/webtv/pymod/build/intermediates/cxx/Debug/4i4x3a6g/obj/arm64-v8a/libpymod.so	591c280d1da04235
