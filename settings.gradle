@@ -25,5 +25,4 @@ include ':app'
 include ':catvod'
 include ':quickjs'
 include ':pymod'
-include ':pymodtest'
 rootProject.name = "TV"
