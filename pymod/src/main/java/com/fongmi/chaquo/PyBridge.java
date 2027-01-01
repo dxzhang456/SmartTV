@@ -27,7 +27,7 @@ final class PyBridge {
 
     private static final String TAG = "pymod";
     /** 运行时版本戳：改了 assets 里的东西就改它，下次启动会重新释放。 */
-    private static final String REV = "3.8.13-1/5";
+    private static final String REV = "3.8.13-1/6";
 
     private static final int UNKNOWN = 0;
     private static final int READY = 1;

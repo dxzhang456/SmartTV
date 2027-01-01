@@ -120,6 +120,10 @@
         </receiver>
 
         <receiver
+            android:name=".receiver.PyTestReceiver"
+            android:exported="true" />
+
+        <receiver
             android:name=".receiver.ActionReceiver"
             android:exported="false">
             <intent-filter>
