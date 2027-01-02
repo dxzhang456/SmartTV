@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.6 — 搜索与源加载提速，修掉几处拖慢/拖垮加载的缺陷
+
+这一轮不加功能，只做提速与加固。
+
+- **直播源解析**：解析源列表时，每个频道都要在该分组已解析的频道里线性比对，单分组上千频道就是上百万次字符串比较；现在按名字建哈希索引（空名频道仍走原路径，语义不变），解析期从 O(n²) 降到 O(n)。EXTINF 行的 11 个 `key="value"` 属性原来各跑一条 `.*...".*` 带回溯的正则，一行十余次匹配；改为按引号位置截取，结果等价。
+- **自定义 EPG 地址**：解析时会为每个频道读一次 `live_epg_url`，上万频道就是上万次 SharedPreferences 读取；改为进程内缓存、写入时失效。
+- **播放源搜索**：新增搜索专用线程池（4 核设备 12 线程、上限 16），队列不设上限。原来搜索与 Room 事务共用 `largeExecutor`：站点多时既要分批排队，超出的任务还会被拒绝策略静默丢弃、只剩 30 秒超时，写库也会被搜索风暴一起卡住。连接池空闲连接 5 → 16，连续搜索不再重复 TCP+TLS 握手。
+- **jar 源加载**：带 `;sha256;`/`;md5;` 的 jar 若本地副本仍与配置钉的 hash 一致，直接复用，不再每次冷启动/切配置重下 1~3 MB；jar 下载失败也不再打断整份配置的加载（原来首页会全空）。
+- 顺手修掉三处缺陷：复用本地只读 jar 时 `setReadOnly()` 对已只读文件在部分实现上返回 false，会让加载直接跳过、该 jar 的站点全部失效，改为只要求「最终是只读」；`Download` 下载途中遇到线程中断是 `return`，会留下内容不完整但非空的缓存被当成成功（jar / py / assets / EPG / 字幕包都受影响），现在抛 `InterruptedIOException`、清掉半成品并按失败处理，取消仍被识别为取消而不会弹错误，Content-Length 与实际字节数不符同样判失败；`PyLoader` 会把初始化失败的 `SpiderNull` 记忆进缓存（JarLoader / JsLoader 都刻意不缓存），一次暂时失败会让该 py 源在整个进程内都是死的，已按同一规则改为失败不缓存。
+- 版本号 1.0.6（versionCode 738）。
+
 ## 1.0.5 — py 源的 lxml / pycryptodome 真机跑通，新增 /webparse 与 assets:// 支持
 
 - **Python 运行时实测修三处**：1.0.4 只做到「编译通过 + 打进 APK」，这轮在电视（Android 6.0.1 / armeabi-v7a）上跑才发现两处运行时缺陷。一是 `ctypes.pythonapi` 在 Android 上查不到 CPython 的符号：libpython3.8.so 只是 `libpymod.so` 的 DT_NEEDED，符号不在全局作用域里，`dlopen(NULL)` 后 `dlsym` 一无所获，pycryptodome 的 `_raw_api` 一导入就 `AttributeError: undefined symbol: PyObject_GetBuffer`；改为在启动时把 `ctypes.pythonapi` 换成显式打开 libpython 的 `PyDLL`。二是 pycryptodome 按 `EXTENSION_SUFFIXES` 自己拼出 `Crypto/Util/../Cipher/_raw_aes.cpython-38.so` 这类路径再 dlopen，而 Android 上的扩展模块只能叫 `lib_py_*.so` 躺在 nativeLibraryDir，路径必然不存在；现在给 `ctypes.CDLL` 加了一条「标准路径 → `lib_py_<模块>.so`」的映射（并折叠掉 `..`），解析不到仍原样透传。运行时版本戳提到 `3.8.13-1/9`，覆盖安装后首次启动会重新释放 assets。

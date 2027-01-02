@@ -10,6 +10,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InterruptedIOException;
 import java.util.concurrent.Future;
 
 import okhttp3.Response;
@@ -79,7 +80,13 @@ public class Download {
             int readBytes;
             long totalBytes = 0;
             while ((readBytes = input.read(buffer)) != -1) {
-                if (Thread.interrupted()) return;
+                //中断不能当成「下载完成」：原来这里直接 return，会留下一个内容不完整但文件非空的缓存，
+                //调用方（jar / py / assets / EPG / 字幕包）分辨不出来，之后一直拿半截文件反复失败。
+                //抛异常后由 doInBackground 统一清掉半成品并按失败处理（取消时回调已被 requestId 过滤）。
+                if (Thread.interrupted()) {
+                    Thread.currentThread().interrupt();
+                    throw new InterruptedIOException("Download interrupted");
+                }
                 totalBytes += readBytes;
                 if (totalBytes > maxBytes) throw new IOException("Download size limit exceeded");
                 os.write(buffer, 0, readBytes);
@@ -87,6 +94,9 @@ public class Download {
                 int progress = (int) (totalBytes / length * 100.0);
                 if (callback != null) App.post(() -> callback.progress(progress));
             }
+            //声明了长度却读到更少，说明连接被中途掐断，同样是半截文件；
+            //响应带 Content-Length 才有这个值（gzip 响应 OkHttp 会去掉该头，此时 length<=0 不校验）。
+            if (length > 0 && totalBytes < (long) length) throw new IOException("Download incomplete: " + totalBytes + "/" + (long) length);
         }
     }
 

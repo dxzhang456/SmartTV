@@ -25,13 +25,30 @@ public class LiveEpgSetting {
     private static final int MAX_HISTORY = 20;
     private static final Type TYPE = new TypeToken<List<String>>() {}.getType();
 
+    //解析直播列表时每个频道都会问一次自定义 EPG 地址，上万个频道就是上万次
+    //SharedPreferences 读取；这里缓存一份，写入时失效即可。
+    private static volatile String customUrl;
+    private static volatile boolean customLoaded;
+
     public static String getUrl() {
-        return Prefers.getString(KEY_URL, "");
+        if (!customLoaded) loadCustomUrl();
+        return customUrl == null ? "" : customUrl;
+    }
+
+    private static synchronized void loadCustomUrl() {
+        if (customLoaded) return;
+        customUrl = Prefers.getString(KEY_URL, "");
+        customLoaded = true;
+    }
+
+    private static void invalidateUrl() {
+        customLoaded = false;
     }
 
     public static void putUrl(String url) {
         url = normalize(url);
         Prefers.put(KEY_URL, url);
+        invalidateUrl();
         addHistory(url);
     }
 
@@ -59,7 +76,10 @@ public class LiveEpgSetting {
         if (url.isEmpty()) return;
         List<String> items = getHistory();
         if (items.remove(url)) saveHistory(items);
-        if (getUrl().equals(url)) Prefers.put(KEY_URL, "");
+        if (getUrl().equals(url)) {
+            Prefers.put(KEY_URL, "");
+            invalidateUrl();
+        }
     }
 
     public static void removeHistory(List<String> urls) {
@@ -67,7 +87,10 @@ public class LiveEpgSetting {
         List<String> items = getHistory();
         items.removeAll(urls);
         saveHistory(items);
-        if (urls.contains(getUrl())) Prefers.put(KEY_URL, "");
+        if (urls.contains(getUrl())) {
+            Prefers.put(KEY_URL, "");
+            invalidateUrl();
+        }
     }
 
     public static void clearHistory() {

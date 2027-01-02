@@ -61,7 +61,10 @@ public class JarLoader {
 
     private void load(String key, File file) {
         if (Thread.interrupted()) return;
-        if (!Path.exists(file) || !file.setReadOnly()) return;
+        if (!Path.exists(file)) return;
+        //复用的本地缓存 jar 本来就是只读的：setReadOnly 对已只读文件在个别实现上会返回 false，
+        //这里只要求「最终是只读」，否则第二次启动时所有 jar 源都会静默失效。
+        if (file.canWrite() && !file.setReadOnly()) return;
         File optDir = new File(App.get().getCodeCacheDir(), "dexopt" + File.separator + key);
         if (!optDir.exists()) optDir.mkdirs();
         boolean containsProtobuf = containsProtobuf(file);
@@ -115,8 +118,8 @@ public class JarLoader {
             String hashType = texts[1];
             String hash = texts[2];
             if (asset) {
-                File file = Download.create(jar, Path.jar(jar)).get();
-                if (Path.exists(file) && (hash.isEmpty() || verify(file, hashType, hash))) load(key, file);
+                File file = download(jar, Path.jar(jar));
+                if (file != null && Path.exists(file) && (hash.isEmpty() || verify(file, hashType, hash))) load(key, file);
             } else if (jar.startsWith("http")) {
                 // 局域网源常用明文 http 分发 jar：配置里钉了 md5/sha256 且校验通过就允许加载。
                 // 没有校验值的明文 jar 仍然拒绝，这是「一律拒绝」改动之前的原始判定。
@@ -124,12 +127,8 @@ public class JarLoader {
                     SpiderDebug.log("jar", "rejected remote jar without ;sha256;/;md5; key=%s url=%s", key, jar);
                     return;
                 }
-                File file = Download.create(jar, Path.jar(jar)).get();
-                if (!verify(file, hashType, hash)) {
-                    Path.clear(file);
-                    SpiderDebug.log("jar", "hash mismatch key=%s url=%s type=%s", key, jar, hashType);
-                    return;
-                }
+                File file = fetch(jar, hashType, hash);
+                if (file == null) return;
                 if (!DependencyTrust.confirm("JAR", jar, hashType, hash, file)) {
                     SpiderDebug.log("jar", "remote jar not trusted key=%s url=%s", key, jar);
                     return;
@@ -153,6 +152,41 @@ public class JarLoader {
             } else {
                 SpiderDebug.log("jar", "skipped unrecognized jar key=%s url=%s", key, jar);
             }
+        }
+    }
+
+    /**
+     * 带校验值的 jar 只要本地副本仍与配置里钉的 hash 一致就直接复用，不再走一遍网络下载：
+     * jar 通常 1~3 MB，冷启动与切配置时这一趟是最明显的等待，而内容既然已被 hash 钉死，
+     * 复用本地副本与重新下载等价。下载失败也只返回 null（由调用方跳过这个 jar），
+     * 不让一个取不到的依赖把整份配置的加载拖垮。
+     */
+    private File fetch(String url, String hashType, String hash) {
+        File file = Path.jar(url);
+        if (verify(file, hashType, hash)) {
+            SpiderDebug.log("jar", "reuse cached jar url=%s file=%s", url, file.getName());
+            return file;
+        }
+        file = download(url, file);
+        if (file == null) return null;
+        if (verify(file, hashType, hash)) return file;
+        Path.clear(file);
+        SpiderDebug.log("jar", "hash mismatch url=%s type=%s", url, hashType);
+        return null;
+    }
+
+    /**
+     * 下载失败只记一行日志并返回 null：一个 jar 取不到，应该只让用到它的站点失效，
+     * 而不是让整份配置的加载失败（原来的 RuntimeException 会把整个 load 打断，首页全空）。
+     */
+    private File download(String url, File file) {
+        try {
+            //上一次 load 会把 jar 设成只读，重新下载前必须放开写权限。
+            if (file.exists()) file.setWritable(true);
+            return Download.create(url, file).get();
+        } catch (Throwable e) {
+            SpiderDebug.log("jar", "download failed url=%s error=%s", url, e.getMessage());
+            return null;
         }
     }
 

@@ -3,7 +3,7 @@
 > 本文件由 `scripts/gen_readme.py` 自动生成，请勿手工编辑；
 > 修改功能说明请改脚本里的 `FEATURES`，版本与安装包信息会自动读取项目。
 
-- 版本：**1.0.5**（versionCode 737）
+- 版本：**1.0.6**（versionCode 738）
 - 包名：`com.smarttv.tv`
 - SDK：minSdk 23 · targetSdk 37 · compileSdk 37
 - 端：电视端（leanback）与手机端（mobile）
@@ -49,9 +49,9 @@
 
 | 文件 | 目录 | 大小 | SHA-256（前 16 位） |
 | --- | --- | --- | --- |
-| `Smart影视-1.0.5-full-arm64-api23.apk` | `smarttv-api23` | 77.9 MB | `16c3754ca84dc04c` |
-| `Smart影视-1.0.5-full-armv7-api23.apk` | `smarttv-api23` | 76.4 MB | `51162b29ee19c3fe` |
-| `Smart影视-1.0.5-lite-arm64-api23.apk` | `smarttv-api23` | 50.6 MB | `bb0f309511d1844c` |
+| `Smart影视-1.0.6-full-arm64-api23.apk` | `smarttv-api23` | 77.4 MB | `b75c61d9aee42098` |
+| `Smart影视-1.0.6-full-armv7-api23.apk` | `smarttv-api23` | 75.9 MB | `1fcec29d1313c977` |
+| `Smart影视-1.0.6-lite-arm64-api23.apk` | `smarttv-api23` | 50.1 MB | `844cac73cc1b6589` |
 
 完整版带 MPV 内核；精简版体积更小，仅保留 EXO / IJK。不确定设备架构时优先选 full-armv7（兼容面最广）。
 

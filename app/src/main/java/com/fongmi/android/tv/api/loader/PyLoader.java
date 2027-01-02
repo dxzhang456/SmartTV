@@ -35,17 +35,26 @@ public class PyLoader {
     }
 
     public Spider getSpider(String key, String api, String ext) {
-        return spiders.computeIfAbsent(key, k -> {
-            try {
-                Spider spider = loader.spider(resolve(api));
-                spider.siteKey = key;
-                spider.init(App.get(), ext);
-                return spider;
-            } catch (Throwable e) {
-                SpiderDebug.log(e);
-                return new SpiderNull();
-            }
-        });
+        Spider cached = spiders.get(key);
+        if (cached != null) return cached;
+        Spider spider = createSpider(key, api, ext);
+        //与 JarLoader / JsLoader 同一规则：SpiderNull 多半是暂时状态（运行时刚释放、授权还没定），
+        //记忆下来这个 py 源就会在整个进程内一直是死的，所以失败不缓存，下次请求重新尝试。
+        if (spider instanceof SpiderNull) return spider;
+        Spider existing = spiders.putIfAbsent(key, spider);
+        return existing != null ? existing : spider;
+    }
+
+    private Spider createSpider(String key, String api, String ext) {
+        try {
+            Spider spider = loader.spider(resolve(api));
+            spider.siteKey = key;
+            spider.init(App.get(), ext);
+            return spider;
+        } catch (Throwable e) {
+            SpiderDebug.log(e);
+            return new SpiderNull();
+        }
     }
 
     /** 配置里的 python 源常写成 ./py/xxx.py，运行时只能按地址取源码，这里按配置地址补全。 */
