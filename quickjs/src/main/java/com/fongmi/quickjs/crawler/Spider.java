@@ -183,6 +183,9 @@ public class Spider extends com.github.catvod.crawler.Spider {
     private void createFun() {
         try {
             Global.create(ctx, executor);
+            //站点没配 jar（或 jar 取不到）时 dex 为 null，直接跳过 Java 桥：
+            //原来会在这里抛 NPE 刷一条错误日志，看着像崩溃，其实只是没有 jar 可用。
+            if (dex == null) return;
             Class<?> clz = dex.loadClass("com.github.catvod.js.Function");
             try {
                 clz.getDeclaredConstructor(QuickJSContext.class).newInstance(ctx);

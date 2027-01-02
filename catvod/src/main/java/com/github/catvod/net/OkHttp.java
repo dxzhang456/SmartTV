@@ -215,6 +215,8 @@ public class OkHttp {
         builder.proxyAuthenticator(authenticator());
         //builder.addNetworkInterceptor(logging);
         builder.proxySelector(selector());
+        //旧系统的根证书太旧（Android 6 停更），补上随包内置的 Mozilla 根，见 OkSsl
+        OkSsl.apply(builder);
         return builder;
     }
 

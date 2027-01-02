@@ -210,7 +210,10 @@ public class VodConfig extends BaseConfig {
     }
 
     private void initSite(Config config, JsonObject object) {
-        String spider = UrlUtil.resolve(config.getUrl(), Json.safeString(object, "spider"));
+        //配置里没写 spider 时不能拿配置地址去 resolve：UriUtil.resolve(base, "") 返回 base，
+        //于是每个站点都会把 my.json 当成 jar 去下载一次并被「无校验值」拒绝，js 源的 Java 桥也拿不到 dex。
+        String raw = Json.safeString(object, "spider");
+        String spider = TextUtils.isEmpty(raw) ? "" : UrlUtil.resolve(config.getUrl(), raw);
         BaseLoader.get().parseJar(spider, true);
         setSites(Json.safeListElement(object, "sites").stream().map(e -> Site.objectFrom(e, spider)).distinct().collect(Collectors.toCollection(ArrayList::new)));
         for (Site site : getSites()) {

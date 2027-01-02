@@ -19,6 +19,9 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import okhttp3.Response;
+import okhttp3.ResponseBody;
+
 public class LiveParser {
 
     private static final Pattern M3U = Pattern.compile("^#EXTM3U", Pattern.MULTILINE);
@@ -96,7 +99,20 @@ public class LiveParser {
 
     private static String getText(Live live) throws Exception {
         if (!live.getApi().isEmpty()) return live.spider().liveContent(live.getUrl());
-        return OkHttp.string(UrlUtil.convert(live.getUrl()), live.getHeaders());
+        String url = live.getUrl();
+        if (url.isEmpty()) return "";
+        String text;
+        try (Response response = OkHttp.newCall(UrlUtil.convert(url), live.getHeaders()).execute()) {
+            ResponseBody body = response.body();
+            text = body == null ? "" : body.string();
+        } catch (Exception e) {
+            //OkHttp.string 会把异常吞成空串，直播源列表就只剩一个「空」，
+            //看不出是网络不通、证书过期还是地址写错，这里把原因带出来。
+            throw new Exception("直播源拉取失败(" + e.getClass().getSimpleName() + (e.getMessage() == null ? "" : ": " + e.getMessage()) + ") url=" + url);
+        }
+        if (text.trim().isEmpty()) throw new Exception("直播源内容为空 url=" + url);
+        SpiderDebug.log("live", "source fetched url=%s bytes=%d", url, text.length());
+        return text;
     }
 
     public static void text(Live live, String text) {

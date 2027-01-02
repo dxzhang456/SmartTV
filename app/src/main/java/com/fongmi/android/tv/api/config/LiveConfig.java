@@ -195,7 +195,8 @@ public class LiveConfig extends BaseConfig {
     }
 
     private void initLive(Config config, JsonObject object) {
-        String spider = UrlUtil.resolve(config.getUrl(), Json.safeString(object, "spider"));
+        String raw = Json.safeString(object, "spider");
+        String spider = TextUtils.isEmpty(raw) ? "" : UrlUtil.resolve(config.getUrl(), raw);
         BaseLoader.get().parseJar(spider, false);
         setLives(Json.safeListElement(object, "lives").stream().map(e -> Live.objectFrom(e, spider)).distinct().collect(Collectors.toCollection(ArrayList::new)));
         for (Live live : getLives()) {

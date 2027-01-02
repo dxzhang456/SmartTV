@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.10 — 旧电视上 https 源能用了：补根证书，直播源失败说清楚
+
+- **旧电视上 https 直播源一条都拉不到**：Android 6 的系统根证书停在 2015 年，既没有 ISRG Root X1 也没有 GTS Root R4；Let's Encrypt 从 2024 年起不再向 DST Root CA X3 交叉签名，GitHub Pages 一类源在 API 23 上直接 `SSLHandshakeException: Trust anchor for certification path not found`——现象正是「局域网 http 的 cat / dog / lion 能播，网上的 migu / cntv / 中文 全部不识别」。现在 OkHttp 校验证书先走系统信任库，系统不认的再用随包内置的 Mozilla 根证书（`assets/cacert.pem`，MPV 侧本来就在用同一份）兜底：只补旧系统缺的根，不放行自签名证书。
+- **直播源失败不再静默空白**：`LiveParser` 不再经由会把异常吞成空串的 `OkHttp.string`，拉取失败会带上原因与地址（`直播源拉取失败(SSLHandshakeException: …) url=…` / `直播源内容为空 url=…`），成功则记一行 `source fetched url=… bytes=…`，调试日志里一眼能分清是网络、证书还是解析问题。
+- **配置没写 `spider` 时不再把配置文件当 jar**：`UriUtil.resolve(配置地址, "")` 会返回配置地址本身，于是每次启动都把 `my.json` 当 jar 下载一遍并被「无校验值」拒绝（日志里的 4 条 `rejected remote jar … my.json`）。现在为空就不 resolve、不 parseJar。
+- **站点没有可用 jar 时不再刷 NPE**：quickjs 会在 `dex.loadClass` 上抛 `DexClassLoader.loadClass on null`，现在 dex 为空直接跳过 Java 桥。
+- 版本号 1.0.10（versionCode 742）。
+
 ## 1.0.9 — 首页后台加载、按钮上移到分类行之上、弹窗配色统一、备份保留 10 份
 
 - **现象**：冷启动时首页一直停在加载动画上，屏幕上除了转圈什么都看不到；在线配置慢的时候（json 拉取、spider jar 下载、上百个站点解析），连设置、历史、搜索都进不去，只能干等它转完。
@@ -13,6 +21,8 @@
 - **修掉进首页后的 PRELOAD 崩溃**：预载下一集用的是 media3 的 `PreCacheHelper`，分段下载任务挂在「主线程序列 + 下载线程池」两级上。`release()` 之后仍会有一次迟到的 `SegmentDownloader.download()` 排到，而下载池此时已被 `shutdownNow()`，`execute()` 走 AbortPolicy 直接抛 `RejectedExecutionException`（日志里是 `HomeActivity created` 之后几十秒炸在 `PreCacheHelper$Task.run`）。现在下载任务统一经一层「池已关闭就丢弃」的包装提交，预载结束后迟到的分段任务不再把界面打崩。
 - **修掉「焦点卡在更新推荐里」**（电视端首页）：上键的判断原来是「内容列表选中位置 == 0」，可 0、1 两个位置是「历史」「更新推荐」表头，真正可聚焦的第一行在它们之后，条件永远不成立，上键就漏给了 leanback；而列表的 `nextFocusUp` 指向分类行，分类行隐藏时（没有分类的源）焦点出不去，遥控器就此上不来。现在按「是否已在最上面可聚焦的那一行」判断，上键一定能回到分类行 / 功能按钮 / 顶栏。
 - **修掉「在更新推荐里按返回退不出应用」**：返回键的回顶分支只调了 `scrollToPosition(0)`，它只挪视口、不改选中项，选中位置没变，第二次按返回还落在这个分支，于是怎么按都退不出去。现在回顶会把选中行与焦点一起挪到最上面那行，再按一次就是退出确认。
+- **旧电视上 https 直播源一条都拉不到**：Android 6 的系统根证书停在 2015 年，既没有 ISRG Root X1 也没有 GTS Root R4；Let's Encrypt 从 2024 年起不再向 DST Root CA X3 交叉签名，于是 GitHub Pages 这类 https 源在 API 23 上直接 `SSLHandshakeException: Trust anchor for certification path not found`——现象正是「局域网 http 的 cat / dog / lion 能播，网上的 migu / cntv / 中文 等全部不识别」。现在 OkHttp 校验证书时先走系统信任库，系统不认的再用随包内置的 Mozilla 根证书（`assets/cacert.pem`，MPV 侧本来就在用同一份）兜底：只补旧系统缺的根，不放行自签名证书。
+- **直播源失败不再静默空白**：`LiveParser` 拉取时不再走会把异常吞成空串的 `OkHttp.string`，失败会带上原因与地址（如 `直播源拉取失败(SSLHandshakeException: …) url=…`、`直播源内容为空 url=…`），既进调试日志，也会在切换源时提示出来。
 - 版本号 1.0.9（versionCode 741）。
 
 ## 1.0.8 — 修回搜索空白：连接池放大是元凶
