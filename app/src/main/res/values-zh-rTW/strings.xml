@@ -135,6 +135,11 @@
     <string name="setting_wall_image">電視背景圖</string>
     <string name="setting_wall_image_select">選擇電視背景圖</string>
     <string name="setting_wall_image_remote">跟隨遠端壁紙</string>
+    <string name="setting_auto_play">自動播放</string>
+    <string name="setting_auto_next">播完連播下一集</string>
+    <string name="setting_home_func">首頁按鈕</string>
+    <string name="home_func_select">選擇首頁按鈕</string>
+    <string name="setting_home_func_value">%1$d 個</string>
     <string name="setting_player">播放設定</string>
     <string name="setting_danmaku">彈幕設定</string>
     <string name="setting_enhance">增強功能</string>

@@ -36,6 +36,7 @@ import com.fongmi.android.tv.ui.dialog.CodecCapabilityDialog;
 import com.fongmi.android.tv.ui.dialog.ConfigDialog;
 import com.fongmi.android.tv.ui.dialog.DohDialog;
 import com.fongmi.android.tv.ui.dialog.HistoryDialog;
+import com.fongmi.android.tv.ui.dialog.HomeFuncDialog;
 import com.fongmi.android.tv.ui.dialog.LiveDialog;
 import com.fongmi.android.tv.ui.dialog.RestoreDialog;
 import com.fongmi.android.tv.ui.dialog.SiteBlockDialog;
@@ -94,6 +95,7 @@ public class SettingActivity extends BaseActivity implements ConfigListener, Sit
         mBinding.versionText.setText(BuildConfig.VERSION_NAME);
         mBinding.recordSyncText.setText(getSwitch(ViewingRecordSyncStore.isEnabled()));
         setWallImageText();
+        setAutoText();
         setCacheText();
         setOtherText();
     }
@@ -121,6 +123,9 @@ public class SettingActivity extends BaseActivity implements ConfigListener, Sit
         mBinding.live.setOnClickListener(this::onLive);
         mBinding.wall.setOnClickListener(this::onWall);
         mBinding.wallImage.setOnClickListener(this::onWallImage);
+        mBinding.homeFunc.setOnClickListener(this::onHomeFunc);
+        mBinding.autoPlay.setOnClickListener(this::setAutoPlay);
+        mBinding.autoNext.setOnClickListener(this::setAutoNext);
         mBinding.size.setOnClickListener(this::setSize);
         mBinding.language.setOnClickListener(this::setLanguage);
         mBinding.cache.setOnClickListener(this::onCache);
@@ -249,6 +254,32 @@ public class SettingActivity extends BaseActivity implements ConfigListener, Sit
 
     private void onWallImage(View view) {
         WallPickerDialog.show(this, this::setWallImageText);
+    }
+
+    private void setAutoText() {
+        mBinding.autoPlayText.setText(getSwitch(Setting.isAutoPlay()));
+        mBinding.autoNextText.setText(getSwitch(Setting.isAutoNext()));
+        setHomeFuncText();
+    }
+
+    private void setHomeFuncText() {
+        int count = 0;
+        for (String key : new String[]{"live", "search", "keep", "push", "setting"}) if (Setting.isHomeFunc(key)) count++;
+        mBinding.homeFuncText.setText(getString(R.string.setting_home_func_value, count));
+    }
+
+    private void onHomeFunc(View view) {
+        HomeFuncDialog.show(this, this::setHomeFuncText);
+    }
+
+    private void setAutoPlay(View view) {
+        Setting.putAutoPlay(!Setting.isAutoPlay());
+        mBinding.autoPlayText.setText(getSwitch(Setting.isAutoPlay()));
+    }
+
+    private void setAutoNext(View view) {
+        Setting.putAutoNext(!Setting.isAutoNext());
+        mBinding.autoNextText.setText(getSwitch(Setting.isAutoNext()));
     }
 
     private void setWallImageText() {

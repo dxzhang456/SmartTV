@@ -50,12 +50,29 @@
     </androidx.appcompat.widget.LinearLayoutCompat>
 
     <androidx.leanback.widget.HorizontalGridView
+        android:id="@+id/funcRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:nextFocusDown="@id/typeRecycler"
+        android:nextFocusUp="@id/title"
+        android:paddingStart="24dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="4dp"
+        android:visibility="gone"
+        app:focusOutEnd="false"
+        app:focusOutFront="false"
+        tools:visibility="visible" />
+
+    <androidx.leanback.widget.HorizontalGridView
         android:id="@+id/typeRecycler"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clipChildren="false"
         android:clipToPadding="false"
-        android:nextFocusUp="@id/title"
+        android:nextFocusUp="@id/funcRecycler"
         android:nextFocusDown="@id/recycler"
         android:paddingStart="24dp"
         android:paddingTop="4dp"

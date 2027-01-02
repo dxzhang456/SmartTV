@@ -779,6 +779,15 @@ public class VideoActivity extends PlaybackActivity implements CustomKeyDownVod.
         checkKeepImg();
         setText(item);
         updateKeep();
+        autoPlay();
+    }
+
+    // 「自动播放」：详情一到位就开播当前线路的当前集；服务未就绪或已有内容在播时不打断
+    private void autoPlay() {
+        if (!Setting.isAutoPlay()) return;
+        if (service() == null || !player().isEmpty()) return;
+        if (mFlagAdapter.getItemCount() == 0 || mEpisodeAdapter.getItemCount() == 0) return;
+        onRefresh();
     }
 
     private void setText(Vod item) {
@@ -1746,6 +1755,8 @@ public class VideoActivity extends PlaybackActivity implements CustomKeyDownVod.
     }
 
     private void checkEnded(boolean notify) {
+        // 「播完连播下一集」关掉时停在结束画面，由用户自己选下一集
+        if (!Setting.isAutoNext()) return;
         checkNext(notify);
     }
 

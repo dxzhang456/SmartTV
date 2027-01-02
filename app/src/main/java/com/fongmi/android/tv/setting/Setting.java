@@ -246,6 +246,36 @@ public class Setting {
         Prefers.put("wall_type", type);
     }
 
+    public static boolean isAutoPlay() {
+        return Prefers.getBoolean("auto_play");
+    }
+
+    public static void putAutoPlay(boolean autoPlay) {
+        Prefers.put("auto_play", autoPlay);
+    }
+
+    // 默认开，保持「播完自动下一集」的既有行为；关掉后停在结束画面
+    public static boolean isAutoNext() {
+        return Prefers.getBoolean("auto_next", true);
+    }
+
+    public static void putAutoNext(boolean autoNext) {
+        Prefers.put("auto_next", autoNext);
+    }
+
+    // 首页功能按钮：逗号分隔的 key 集合，顺序固定为 live/search/keep/push/setting
+    public static String getHomeFuncs() {
+        return Prefers.getString("home_funcs", "live,search,keep,push,setting");
+    }
+
+    public static void putHomeFuncs(String funcs) {
+        Prefers.put("home_funcs", funcs);
+    }
+
+    public static boolean isHomeFunc(String key) {
+        return ("," + getHomeFuncs() + ",").contains("," + key + ",");
+    }
+
     public static void restoreClassicGreenWall() {
         String key = "classic_green_wall_migrated";
         boolean migrated = Prefers.getBoolean(key);
