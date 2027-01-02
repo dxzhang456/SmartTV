@@ -17,6 +17,7 @@ import com.fongmi.android.tv.playback.PlaybackRemoteSyncer;
 import com.fongmi.android.tv.remote.RemoteAgent;
 import com.fongmi.android.tv.remote.RemoteStore;
 import com.fongmi.android.tv.server.Server;
+import com.fongmi.android.tv.server.process.WebParse;
 import com.fongmi.android.tv.setting.ProxySetting;
 import com.fongmi.android.tv.setting.Setting;
 import com.fongmi.android.tv.utils.LocalNetworkPermission;
@@ -135,6 +136,11 @@ public class App extends Application implements Application.ActivityLifecycleCal
             @Override
             public Activity activity() {
                 return App.activity();
+            }
+
+            @Override
+            public String webParse(String url, String params) {
+                return WebParse.parse(url);
             }
         });
     }

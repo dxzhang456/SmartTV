@@ -38,6 +38,9 @@ public class SpiderApi {
         String port();
 
         Activity activity();
+
+        /** 网页嗅探解析，返回 {"code":0,"url":"...","headers":{...}}，失败返回空串。 */
+        String webParse(String url, String params);
     }
 
     private static final ExecutorService POOL = Executors.newCachedThreadPool();
@@ -69,12 +72,21 @@ public class SpiderApi {
     }
 
     /**
-     * 网页嗅探解析：上游宿主用 WebView 起一个 /webparse/ 路由，本壳子没有这条路由，
-     * 因此明确返回空串并记一条日志，让源走自己的失败分支，而不是抛异常。
+     * 网页嗅探解析：宿主用无界面 WebView 打开网页并嗅探视频地址，同时对外提供 /webparse 路由。
+     * 宿主没装实现时返回空串并记日志，让源走自己的失败分支，而不是抛异常。
      */
     public String webParse(String url, String params) {
-        log("webParse unsupported url=" + url + " params=" + params);
-        return "";
+        Host value = host;
+        if (value == null) {
+            log("webParse no host url=" + url + " params=" + params);
+            return "";
+        }
+        try {
+            return value.webParse(url, params);
+        } catch (Throwable e) {
+            log("webParse failed url=" + url + " " + e.getMessage());
+            return "";
+        }
     }
 
     /**

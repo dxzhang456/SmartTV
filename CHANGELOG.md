@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.5 — py 源的 lxml / pycryptodome 真机跑通，新增 /webparse 与 assets:// 支持
+
+- **Python 运行时实测修三处**：1.0.4 只做到「编译通过 + 打进 APK」，这轮在电视（Android 6.0.1 / armeabi-v7a）上跑才发现两处运行时缺陷。一是 `ctypes.pythonapi` 在 Android 上查不到 CPython 的符号：libpython3.8.so 只是 `libpymod.so` 的 DT_NEEDED，符号不在全局作用域里，`dlopen(NULL)` 后 `dlsym` 一无所获，pycryptodome 的 `_raw_api` 一导入就 `AttributeError: undefined symbol: PyObject_GetBuffer`；改为在启动时把 `ctypes.pythonapi` 换成显式打开 libpython 的 `PyDLL`。二是 pycryptodome 按 `EXTENSION_SUFFIXES` 自己拼出 `Crypto/Util/../Cipher/_raw_aes.cpython-38.so` 这类路径再 dlopen，而 Android 上的扩展模块只能叫 `lib_py_*.so` 躺在 nativeLibraryDir，路径必然不存在；现在给 `ctypes.CDLL` 加了一条「标准路径 → `lib_py_<模块>.so`」的映射（并折叠掉 `..`），解析不到仍原样透传。运行时版本戳提到 `3.8.13-1/9`，覆盖安装后首次启动会重新释放 assets。
+- **实测结果**（同一个 .py 源里连续调用）：`from lxml import etree` 的 xpath 取值、`Crypto.Cipher.AES` 的 ECB 与 CBC（配 `Crypto.Util.Padding`）、`Crypto.Hash.MD5`、`pyquery.PyQuery` 的选择器全部通过。
+- **`/webparse` 路由**：1.0.3 里 `SpiderApi.webParse` 只能降级返回空串并记一行日志，依赖它嗅探播放地址的 jar 源因此拿不到地址。现在本机服务注册了 `/webparse?url=`，复用播放器手动解析用的 `CustomWebView` 做无界面嗅探（同一套 RuleConfig 正则与广告过滤），成功返回 `{"code":0,"url":...,"headers":{...}}`，超时或嗅探失败返回 500；`SpiderApi.webParse` 改为委托这条路由。
+- **`assets://` 的 py 源**：此前 `assets://xxx.py` 被原样交给 Python，而运行时只认文件路径，读不到 APK 内的资源。现在 `Loader` 先把它落到 `files/python/assets/` 下的真实文件，再以 `file://` 交给运行时；文件名保持原样，`app.py` 取的模块名与 `getDependence()` 的相对路径都不受影响。
+- 版本号 1.0.5（versionCode 737）。
+
 ## 1.0.4 — Python 源可用 lxml / pycryptodome / pyquery
 
 自研 CPython 运行时（`pymod`）1.0.3 里只带了标准库和 requests，`.py` 源最常见的三样东西 `from lxml import etree`、`from Crypto.Cipher import AES`、`from pyquery import PyQuery` 一导入就 ImportError。本次把这几套轮子按同一套规则接进运行时：
