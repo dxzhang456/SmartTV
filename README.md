@@ -49,9 +49,9 @@
 
 | 文件 | 目录 | 大小 | SHA-256（前 16 位） |
 | --- | --- | --- | --- |
-| `Smart影视-1.0.8-full-arm64-api23.apk` | `smarttv-api23` | 77.3 MB | `362aef8911d23aab` |
-| `Smart影视-1.0.8-full-armv7-api23.apk` | `smarttv-api23` | 77.5 MB | `56400e6e20334390` |
-| `Smart影视-1.0.8-lite-arm64-api23.apk` | `smarttv-api23` | 50.0 MB | `bae1837a2d952a50` |
+| `Smart影视-1.0.8-full-arm64-api23.apk` | `smarttv-api23` | 77.9 MB | `629fec4fbf96719f` |
+| `Smart影视-1.0.8-full-armv7-api23.apk` | `smarttv-api23` | 77.0 MB | `cd25d5caa9c5723b` |
+| `Smart影视-1.0.8-lite-arm64-api23.apk` | `smarttv-api23` | 50.6 MB | `ec94b093170c95f5` |
 
 完整版带 MPV 内核；精简版体积更小，仅保留 EXO / IJK。不确定设备架构时优先选 full-armv7（兼容面最广）。
 

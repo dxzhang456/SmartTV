@@ -728,8 +728,11 @@ public class VideoActivity extends PlaybackActivity implements CustomKeyDownVod.
         mBinding.scroll.scrollTo(0, 0);
         mClock.setCallback(null);
         updateNavigationKey();
-        player().reset();
-        player().stop();
+        // 服务还没绑定完（启动后自动换源会走到这里）时 mService 为 null，player() 会 NPE
+        if (service() != null) {
+            player().reset();
+            player().stop();
+        }
         getDetail();
     }
 

@@ -36,6 +36,7 @@ public class QuickSearchDialog extends BaseAlertDialog implements QuickAdapter.O
     private QuickAdapter.OnClickListener listener;
     private DialogInterface.OnDismissListener dismissListener;
     private QuickAdapter adapter;
+    private final Runnable drainRunnable = this::drainNextBatch;
     private boolean firstItemFocused;
     private boolean draining;
     private int panelWidth;
@@ -108,14 +109,20 @@ public class QuickSearchDialog extends BaseAlertDialog implements QuickAdapter.O
         binding.loading.requestFocus();
     }
 
+    // 弹窗被关闭后 Fragment 已脱离 Activity，此时再碰 getString / 视图就会抛
+    // IllegalStateException: not attached to a context，所有 UI 入口先过这道判断。
+    private boolean isUiReady() {
+        return binding != null && adapter != null && getContext() != null;
+    }
+
     private void drainPending() {
-        if (adapter == null || binding == null || draining) return;
+        if (!isUiReady() || draining) return;
         draining = true;
-        binding.recycler.post(this::drainNextBatch);
+        binding.recycler.post(drainRunnable);
     }
 
     private void drainNextBatch() {
-        if (adapter == null || binding == null) {
+        if (!isUiReady()) {
             draining = false;
             return;
         }
@@ -138,18 +145,18 @@ public class QuickSearchDialog extends BaseAlertDialog implements QuickAdapter.O
             binding.recycler.post(() -> focusPosition(0));
         }
         if (pending.isEmpty()) draining = false;
-        else binding.recycler.postDelayed(this::drainNextBatch, 16);
+        else binding.recycler.postDelayed(drainRunnable, 16);
         updateLoading();
     }
 
     private void updateProgress() {
-        if (binding == null) return;
+        if (!isUiReady()) return;
         binding.status.setText(getString(R.string.search_progress, progressCurrent, progressTotal));
         updateLoading();
     }
 
     private void updateLoading() {
-        if (binding == null || adapter == null) return;
+        if (!isUiReady()) return;
         boolean empty = adapter.getItemCount() == 0 && pending.isEmpty();
         binding.loading.setText(getString(searchFinished && empty ? R.string.search_no_result : R.string.search_loading));
         if (empty) {
@@ -159,7 +166,7 @@ public class QuickSearchDialog extends BaseAlertDialog implements QuickAdapter.O
     }
 
     private void focusPosition(int position) {
-        if (adapter == null || adapter.getItemCount() <= position) return;
+        if (!isUiReady() || adapter.getItemCount() <= position) return;
         binding.recycler.scrollToPosition(position);
         RecyclerView.ViewHolder holder = binding.recycler.findViewHolderForAdapterPosition(position);
         if (holder != null) holder.itemView.requestFocus();
@@ -170,6 +177,15 @@ public class QuickSearchDialog extends BaseAlertDialog implements QuickAdapter.O
     public void onItemClick(Vod item) {
         dismiss();
         if (listener != null) listener.onItemClick(item);
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (binding != null) binding.recycler.removeCallbacks(drainRunnable);
+        draining = false;
+        adapter = null;
+        binding = null;
+        super.onDestroyView();
     }
 
     @Override
