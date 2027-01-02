@@ -98,11 +98,39 @@ public class LiveViewModel extends ViewModel {
     }
 
     public void getUrl(Channel item) {
-        execute(TaskType.URL, () -> LiveApi.getUrl(item), url::postValue, this::handleUrlError);
+        executeUrl(() -> LiveApi.getUrl(item));
     }
 
     public void getUrl(Channel item, EpgData data) {
-        execute(TaskType.URL, () -> LiveApi.getUrl(item, data), url::postValue, this::handleUrlError);
+        executeUrl(() -> LiveApi.getUrl(item, data));
+    }
+
+    /**
+     * 换台取地址单独走串行池，并且「过期即跳过」：LiveApi.getUrl 第一步是 Source.get().stop()，
+     * 而 Source 是进程内唯一的解析器单例。原来几十个换台请求并发跑在通用池上时，后一个 stop()
+     * 会把前一个刚建好的链路拆掉（地址指向已关闭的本地端口），排队的请求又要等前面超时才轮到，
+     * 表现出来就是换台卡顿、有时一直播不出下一个台。串行 + 跳过过期请求后，只有最后一次真正动 Source。
+     */
+    private void executeUrl(Callable<Result> callable) {
+        AtomicInteger taskId = taskIds.get(TaskType.URL);
+        int currentId = taskId.incrementAndGet();
+        ListenableFuture<?> old = futures.get(TaskType.URL);
+        if (old != null) old.cancel(true);
+        FluentFuture<Result> future = FluentFuture.from(Task.liveExecutor().submit(() -> {
+            if (taskId.get() != currentId) return null;
+            return callable.call();
+        })).withTimeout(TaskType.URL.timeout, TimeUnit.MILLISECONDS, Task.scheduler());
+        futures.put(TaskType.URL, future);
+        future.addCallback(Task.callback(
+                result -> {
+                    if (result != null && taskId.get() == currentId) url.postValue(result);
+                },
+                error -> {
+                    if (error instanceof CancellationException) return;
+                    if (taskId.get() != currentId) return;
+                    handleUrlError(error);
+                }
+        ), MoreExecutors.directExecutor());
     }
 
     private void handleUrlError(Throwable t) {

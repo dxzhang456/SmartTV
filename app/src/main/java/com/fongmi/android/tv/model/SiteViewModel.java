@@ -13,6 +13,7 @@ import com.fongmi.android.tv.bean.Site;
 import com.fongmi.android.tv.exception.ExtractException;
 import com.fongmi.android.tv.setting.SiteHealthStore;
 import com.fongmi.android.tv.utils.Task;
+import com.github.catvod.crawler.SpiderDebug;
 import com.google.common.util.concurrent.FluentFuture;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.common.util.concurrent.MoreExecutors;
@@ -158,6 +159,9 @@ public class SiteViewModel extends ViewModel {
                         if (error instanceof CancellationException) return;
                         SiteHealthStore.recordSearch(site, false, 0, System.currentTimeMillis() - start, error.getMessage());
                         postSearchProgress(epoch, completed, total);
+                        //日志页只收 SpiderDebug，之前的 printStackTrace 只进 logcat：
+                        //「整轮搜索一个结果都没有」时无法从日志判断是源失败还是被过滤空了。
+                        SpiderDebug.log("search", "fail site=%s cost=%dms error=%s", site.getName(), System.currentTimeMillis() - start, error);
                         error.printStackTrace();
                     }
             ), MoreExecutors.directExecutor());

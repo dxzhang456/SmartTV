@@ -294,12 +294,16 @@ public class SiteApi {
         if (target.isEmpty()) return result;
         int threshold = getSearchRelevanceThreshold();
         Map<Vod, Integer> ranks = new LinkedHashMap<>();
+        int before = result.getList().size();
         for (Vod vod : result.getList()) {
             vod.setSite(site);
             int rank = searchRank(vod, target);
             if (rank < threshold) ranks.put(vod, rank);
         }
         result.setList(ranks.entrySet().stream().sorted(Map.Entry.comparingByValue()).map(Map.Entry::getKey).collect(Collectors.toList()));
+        //「整轮搜索一个结果都没有」有两个完全不同的原因：源本身没返回条目，或条目被相关度阈值筛掉。
+        //打一行差额，日志页就能直接区分，不用再靠猜。
+        if (before != result.getList().size()) SpiderDebug.log("search", "relevance site=%s keyword=%s before=%d after=%d threshold=%d", site.getName(), keyword, before, result.getList().size(), threshold);
         return result;
     }
 
