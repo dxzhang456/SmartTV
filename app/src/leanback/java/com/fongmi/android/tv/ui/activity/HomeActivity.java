@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.webkit.WebView;
 import android.widget.RelativeLayout;
@@ -138,16 +139,17 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
         mResult = Result.empty();
         mHomeResult = Result.empty();
         mClock = Clock.create(mBinding.clock);
-        mBinding.progressLayout.showProgress();
         setRecyclerView();
         setViewModel();
         setAdapter();
+        showShell();
         runAfterFirstFrame(this::initAfterFirstFrame);
         SpiderDebug.log("startup", "home initView end cost=%sms", System.currentTimeMillis() - App.time());
     }
 
     private void initAfterFirstFrame() {
         SpiderDebug.log("startup", "home first frame cost=%sms", System.currentTimeMillis() - App.time());
+        setFocus();
         App.post(this::initConfig, 80);
         App.post(() -> PermissionUtil.requestFile(this, allGranted -> PermissionUtil.requestNotify(this)), 1800);
         App.post(() -> LocalNetworkPermission.request(this, granted -> {
@@ -173,7 +175,8 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
         mBinding.recycler.addOnChildViewHolderSelectedListener(new OnChildViewHolderSelectedListener() {
             @Override
             public void onChildViewHolderSelected(@NonNull RecyclerView parent, @Nullable RecyclerView.ViewHolder child, int position, int subposition) {
-                updateToolbarVisibility(isTopRow(position));
+                //功能行与顶栏固定在列表之上，滚动时不再隐藏，避免显隐导致的重新布局与焦点丢失
+                updateToolbarVisibility(true);
                 if (mPresenter.isDelete()) setHistoryDelete(false);
             }
         });
@@ -183,15 +186,16 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
                 if (child != null && parent.hasFocus()) updateToolbarVisibility(true);
             }
         });
+        mBinding.funcRecycler.addOnChildViewHolderSelectedListener(new OnChildViewHolderSelectedListener() {
+            @Override
+            public void onChildViewHolderSelected(@NonNull RecyclerView parent, @Nullable RecyclerView.ViewHolder child, int position, int subposition) {
+                if (child != null && parent.hasFocus()) updateToolbarVisibility(true);
+            }
+        });
     }
 
     private void updateToolbarVisibility(boolean visible) {
         mBinding.toolbar.setVisibility(visible && webToolbarVisible ? View.VISIBLE : View.GONE);
-    }
-
-    private boolean isTopRow(int position) {
-        int history = mAdapter.indexOf(R.string.home_history);
-        return history == -1 || position < history;
     }
 
     private void checkAction(Intent intent) {
@@ -220,13 +224,16 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
         selector.addPresenter(String.class, new ProgressPresenter());
         selector.addPresenter(Vod.class, new VodPresenter(this, Style.list()));
         selector.addPresenter(ListRow.class, new CustomRowPresenter(16), VodPresenter.class);
-        selector.addPresenter(ListRow.class, new CustomRowPresenter(16), FuncPresenter.class);
         selector.addPresenter(ListRow.class, new CustomRowPresenter(16, FocusHighlight.ZOOM_FACTOR_SMALL, HorizontalGridView.FOCUS_SCROLL_ALIGNED), HistoryPresenter.class);
         mBinding.recycler.setAdapter(new ItemBridgeAdapter(mAdapter = new ArrayObjectAdapter(selector)));
         mBinding.recycler.setVerticalSpacing(ResUtil.dp2px(16));
         mBinding.typeRecycler.setHorizontalSpacing(ResUtil.dp2px(16));
         mBinding.typeRecycler.setRowHeight(android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
         mBinding.typeRecycler.setAdapter(mTypeAdapter = new TypeAdapter(this));
+        //功能按钮独占一行，固定显示在分类行上方
+        mBinding.funcRecycler.setHorizontalSpacing(ResUtil.dp2px(16));
+        mBinding.funcRecycler.setRowHeight(ViewGroup.LayoutParams.WRAP_CONTENT);
+        mBinding.funcRecycler.setAdapter(new ItemBridgeAdapter(mFuncAdapter = new ArrayObjectAdapter(new FuncPresenter(this))));
     }
 
     private void setWebView() {
@@ -269,7 +276,6 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
 
     private void setAdapter() {
         mHistoryAdapter = new ArrayObjectAdapter(mPresenter = new HistoryPresenter(this));
-        mAdapter.add(new ListRow(mFuncAdapter = new ArrayObjectAdapter(new FuncPresenter(this))));
         mAdapter.add(R.string.home_history);
         mAdapter.add(R.string.home_recommend);
     }
@@ -302,6 +308,21 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
                 showContent();
             }
         };
+    }
+
+    /**
+     * 首帧先把标题、功能按钮、历史记录铺出来，推荐位只挂一条小小的「加载中」行。
+     * 在线源 json 慢（网络拉取 + jar 下载 + 上百站点解析）时，用户仍能进设置、看历史、
+     * 搜索已加载的站点，而不是对着一整屏转圈等到配置加载完才能操作。
+     */
+    private void showShell() {
+        mBinding.progressLayout.showContent();
+        setTitle();
+        setLogo();
+        setFunc();
+        getHistory();
+        mAdapter.add("progress");
+        SpiderDebug.log("startup", "home shell shown cost=%sms", System.currentTimeMillis() - App.time());
     }
 
     private void showContent() {
@@ -339,7 +360,12 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
     private void setFocus() {
         mBinding.title.setSelected(true);
         mBinding.title.setFocusable(true);
-        if (!mBinding.title.hasFocus()) mBinding.recycler.requestFocus();
+        if (mBinding.title.hasFocus()) return;
+        //功能按钮钉在标题与分类之间，且配置还没加载完时内容区可能一条可聚焦的都没有，
+        //所以焦点优先落在功能行：首帧即可用 D-pad 选搜索 / 设置，下键再进内容区。
+        if (focusGrid(mBinding.funcRecycler)) return;
+        if (requestContentFocus()) return;
+        mBinding.recycler.requestFocus();
     }
 
     private void getVideo() {
@@ -353,11 +379,13 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
         if (!forceNative && mWeb != null && mWeb.load(getHome())) {
             mBinding.typeRecycler.setVisibility(View.GONE);
             mBinding.recycler.setVisibility(View.GONE);
+            updateFuncVisibility();
             mBinding.progressLayout.showContent();
             return;
         }
         if (mWeb != null) mWeb.hide();
         mBinding.recycler.setVisibility(View.VISIBLE);
+        updateFuncVisibility();
         mResult = Result.empty();
         mHomeResult = Result.empty();
         loadingHomeCategory = false;
@@ -416,6 +444,13 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
         items.add(Func.create(R.string.home_push));
         items.add(Func.create(R.string.home_setting));
         mFuncAdapter.setItems(items, new BaseDiffCallback<Func>());
+        updateFuncVisibility();
+    }
+
+    private void updateFuncVisibility() {
+        boolean hasItems = mFuncAdapter != null && mFuncAdapter.size() > 0;
+        boolean nativeMode = mBinding.recycler.getVisibility() == View.VISIBLE;
+        mBinding.funcRecycler.setVisibility(hasItems && nativeMode ? View.VISIBLE : View.GONE);
     }
 
     private void getHistory() {
@@ -612,7 +647,9 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
         VodConfig.get().clear().config(getConfig()).load(new Callback() {
             @Override
             public void start() {
-                mBinding.progressLayout.showProgress();
+                // 手动刷新配置同样在后台跑：保留现有内容，只在推荐位挂一条「加载中」。
+                clearRecommendRows();
+                if (mBinding.recycler.getVisibility() == View.VISIBLE) mAdapter.add("progress");
             }
 
             @Override
@@ -649,10 +686,16 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
             if (mWeb.dispatchKeyEvent(event)) return true;
             return super.dispatchKeyEvent(event);
         }
-        if (KeyUtil.isActionDown(event) & KeyUtil.isUpKey(event) && mBinding.typeRecycler.hasFocus()) return requestTitleFocus();
+        if (KeyUtil.isActionDown(event) & KeyUtil.isUpKey(event) && mBinding.recycler.hasFocus() && isTopRowFocused()) {
+            if (requestUpFocus()) return true;
+        }
+        if (KeyUtil.isActionDown(event) & KeyUtil.isUpKey(event) && mBinding.funcRecycler.hasFocus()) return requestTitleFocus();
+        if (KeyUtil.isActionDown(event) & KeyUtil.isDownKey(event) && mBinding.funcRecycler.hasFocus()) return requestTypeFocus();
+        if (KeyUtil.isActionDown(event) & KeyUtil.isUpKey(event) && mBinding.typeRecycler.hasFocus()) return requestFuncFocus();
         if (KeyUtil.isActionDown(event) & KeyUtil.isDownKey(event) && mBinding.typeRecycler.hasFocus()) return requestContentFocus();
-        if (KeyUtil.isActionDown(event) & KeyUtil.isUpKey(event) && mBinding.recycler.hasFocus() && mBinding.typeRecycler.getVisibility() == View.VISIBLE) updateToolbarVisibility(true);
         if (KeyUtil.isActionDown(event) & KeyUtil.isDownKey(event) && getCurrentFocus() == mBinding.title) return requestHomeFocus();
+        //顶栏之上没有可聚焦控件，吞掉上键，避免漏给系统退回桌面
+        if (KeyUtil.isActionDown(event) & KeyUtil.isUpKey(event) && getCurrentFocus() == mBinding.title) return true;
         return super.dispatchKeyEvent(event);
     }
 
@@ -663,8 +706,52 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
     }
 
     private boolean requestHomeFocus() {
-        if (mBinding.typeRecycler.getVisibility() == View.VISIBLE) return mBinding.typeRecycler.requestFocus();
+        if (focusGrid(mBinding.funcRecycler)) return true;
+        if (focusGrid(mBinding.typeRecycler)) return true;
         return requestContentFocus();
+    }
+
+    private boolean requestUpFocus() {
+        if (focusGrid(mBinding.typeRecycler)) return true;
+        return requestFuncFocus();
+    }
+
+    //内容列表最上面那行再往上就是分类行、功能行与顶栏。这里不能用「选中位置 == 0」判断：
+    //0、1 是「历史」「更新推荐」两个表头，真正可聚焦的第一行在它们之后，条件永远不成立，
+    //上键就漏给 leanback——而列表的 nextFocusUp 指向分类行，分类行隐藏时（没有分类的源）
+    //焦点根本出不去，表现就是遥控器卡在推荐列表里上不来。
+    private int topRowPosition() {
+        for (int i = 0; i < mAdapter.size(); i++) if (mAdapter.get(i) instanceof ListRow) return i;
+        return 0;
+    }
+
+    private boolean isTopRowFocused() {
+        return mBinding.recycler.getSelectedPosition() <= topRowPosition();
+    }
+
+    private void scrollToTopContent() {
+        int top = topRowPosition();
+        mBinding.recycler.setSelectedPosition(top);
+        mBinding.recycler.scrollToPosition(top);
+    }
+
+    private boolean requestTypeFocus() {
+        if (focusGrid(mBinding.typeRecycler)) return true;
+        return requestContentFocus();
+    }
+
+    private boolean requestFuncFocus() {
+        if (focusGrid(mBinding.funcRecycler)) return true;
+        return requestTitleFocus();
+    }
+
+    //横向网格没有选中项时 requestFocus 直接失败，先补一个选中位置再聚焦
+    private boolean focusGrid(HorizontalGridView grid) {
+        if (grid.getVisibility() != View.VISIBLE || grid.getAdapter() == null || grid.getAdapter().getItemCount() == 0) return false;
+        if (grid.getSelectedPosition() < 0) grid.setSelectedPosition(0);
+        if (grid.requestFocus()) return true;
+        RecyclerView.ViewHolder holder = grid.findViewHolderForAdapterPosition(Math.max(0, grid.getSelectedPosition()));
+        return holder != null && holder.itemView.requestFocus();
     }
 
     private boolean requestWebFocus() {
@@ -674,8 +761,8 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
     private boolean requestContentFocus() {
         if (mBinding.recycler.getVisibility() != View.VISIBLE || mBinding.recycler.getChildCount() == 0) return false;
         View child = mBinding.recycler.getFocusedChild();
-        if (child == null) child = mBinding.recycler.getChildAt(0);
-        return child != null && child.requestFocus();
+        if (child != null && child.requestFocus()) return true;
+        return mBinding.recycler.requestFocus();
     }
 
     @Override
@@ -704,8 +791,10 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
             showContent();
         } else if (mPresenter.isDelete()) {
             setHistoryDelete(false);
-        } else if (mBinding.recycler.getSelectedPosition() != 0) {
-            mBinding.recycler.scrollToPosition(0);
+        } else if (!isTopRowFocused()) {
+            //回顶必须把选中项一起挪过去：scrollToPosition 只挪视口不动焦点，
+            //选中位置没变的话第二次按返回还会落在这个分支，表现就是「怎么按都退不出去」。
+            scrollToTopContent();
         } else {
             showExitConfirmation();
         }
@@ -745,6 +834,7 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
         mBinding.progressLayout.showContent();
         mBinding.typeRecycler.setVisibility(View.GONE);
         mBinding.recycler.setVisibility(View.GONE);
+        updateFuncVisibility();
     }
 
     @Override
@@ -753,6 +843,7 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
         updateToolbarVisibility(true);
         if (mWeb != null) mWeb.hide();
         mBinding.recycler.setVisibility(View.VISIBLE);
+        updateFuncVisibility();
         getVideo(true);
     }
 

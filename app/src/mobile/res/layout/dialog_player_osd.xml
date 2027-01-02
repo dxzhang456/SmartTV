@@ -20,7 +20,7 @@
             android:layout_weight="1"
             android:text="@string/player_osd"
             android:textColor="@color/smart_text_primary"
-            android:textSize="18sp"
+            android:textSize="20sp"
             android:textStyle="bold" />
 
     </androidx.appcompat.widget.LinearLayoutCompat>

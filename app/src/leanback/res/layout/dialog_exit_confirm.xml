@@ -42,7 +42,7 @@
                 android:layout_height="wrap_content"
                 android:singleLine="true"
                 android:text="@string/exit_confirm_title"
-                android:textColor="#202124"
+                android:textColor="@color/smart_text_primary"
                 android:textSize="22sp"
                 android:textStyle="bold"
                 tools:text="确定退出应用？" />
@@ -54,8 +54,8 @@
                 android:layout_marginTop="8dp"
                 android:lineSpacingExtra="4dp"
                 android:text="@string/exit_confirm_message"
-                android:textColor="#5F6368"
-                android:textSize="14sp"
+                android:textColor="@color/smart_text_secondary"
+                android:textSize="15sp"
                 tools:text="当前页面将关闭；如果正在播放，会继续留在后台。" />
 
         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -67,7 +67,7 @@
         android:layout_height="1dp"
         android:layout_marginTop="22dp"
         android:layout_marginBottom="18dp"
-        android:background="#E8EDF5" />
+        android:background="@color/smart_stroke_soft" />
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:layout_width="match_parent"

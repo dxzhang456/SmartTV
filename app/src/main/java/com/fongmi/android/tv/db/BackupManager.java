@@ -6,22 +6,25 @@ import com.fongmi.android.tv.App;
 import com.fongmi.android.tv.bean.Backup;
 import com.fongmi.android.tv.impl.Callback;
 import com.fongmi.android.tv.utils.FileUtil;
-import com.fongmi.android.tv.utils.Formatters;
 import com.fongmi.android.tv.utils.Task;
 import com.github.catvod.utils.Path;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 public final class BackupManager {
 
     private static final String TAG = BackupManager.class.getSimpleName();
-    private static final int MAX_BACKUPS = 7;
+    private static final int MAX_BACKUPS = 10;
+    //文件名精确到秒，否则同一天多次备份会互相覆盖
+    private static final DateTimeFormatter BACKUP_NAME = DateTimeFormatter.ofPattern("yyyy-MM-dd-HHmmss", Locale.ROOT);
     private static final String BACKUP_EXTENSION = ".tv";
     private static final String LEGACY_BACKUP_PREFIX = "tv-";
     private static final String LEGACY_BACKUP_SUFFIX = ".bk.gz";
@@ -53,7 +56,7 @@ public final class BackupManager {
 
     private static boolean save() {
         Backup backup = Backup.create();
-        File file = new File(Path.backup(), LocalDate.now().format(Formatters.DATE) + BACKUP_EXTENSION);
+        File file = new File(Path.backup(), LocalDateTime.now().format(BACKUP_NAME) + BACKUP_EXTENSION);
         return !backup.getConfig().isEmpty() && FileUtil.gzipCompress(backup.toString().getBytes(StandardCharsets.UTF_8), file);
     }
 

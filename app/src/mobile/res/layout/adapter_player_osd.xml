@@ -22,8 +22,8 @@
         android:layout_weight="1"
         android:ellipsize="end"
         android:singleLine="true"
-        android:textColor="#202124"
-        android:textSize="15sp"
+        android:textColor="@color/smart_text_primary"
+        android:textSize="16sp"
         tools:text="Playback params" />
 
     <androidx.appcompat.widget.AppCompatImageButton
