@@ -748,6 +748,7 @@ public class PlayerManager implements ParseCallback {
     }
 
     public void seekTo(long time) {
+        SpiderDebug.log("player", "seekTo=%d from=%d spec=%s", time, player.getCurrentPosition(), debugSpec());
         player.seekTo(time);
     }
 
@@ -969,6 +970,14 @@ public class PlayerManager implements ParseCallback {
             trackRebuffer(state);
             lastListenerState = state;
             SpiderDebug.log("player", "state=%s spec=%s", stateName(state), debugSpec());
+        }
+
+        @Override
+        public void onPositionDiscontinuity(@NonNull Player.PositionInfo oldInfo, @NonNull Player.PositionInfo newInfo, int reason) {
+            //「看着看着突然跳过一段」只有这里能抓到元凶：reason 区分手动 seek、自动跳段、
+            //跳到默认位置（直播追边）等，old→new 就是真实跳幅，配合 spec 能定位到具体源。
+            long delta = newInfo.positionMs - oldInfo.positionMs;
+            if (Math.abs(delta) >= 3000) SpiderDebug.log("player", "jump reason=%d %d→%d delta=%d ms mediaItem=%d→%d spec=%s", reason, oldInfo.positionMs, newInfo.positionMs, delta, oldInfo.mediaItemIndex, newInfo.mediaItemIndex, debugSpec());
         }
 
         @Override

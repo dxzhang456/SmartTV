@@ -6,6 +6,9 @@
 - **直播源失败不再静默空白**：`LiveParser` 不再经由会把异常吞成空串的 `OkHttp.string`，拉取失败会带上原因与地址（`直播源拉取失败(SSLHandshakeException: …) url=…` / `直播源内容为空 url=…`），成功则记一行 `source fetched url=… bytes=…`，调试日志里一眼能分清是网络、证书还是解析问题。
 - **配置没写 `spider` 时不再把配置文件当 jar**：`UriUtil.resolve(配置地址, "")` 会返回配置地址本身，于是每次启动都把 `my.json` 当 jar 下载一遍并被「无校验值」拒绝（日志里的 4 条 `rejected remote jar … my.json`）。现在为空就不 resolve、不 parseJar。
 - **站点没有可用 jar 时不再刷 NPE**：quickjs 会在 `dex.loadClass` 上抛 `DexClassLoader.loadClass on null`，现在 dex 为空直接跳过 Java 桥。
+- **点播「看着看着自动跳过一段」**：广告过滤原来默认开启，会按源里的 `#EXT-X-CUE-OUT/CUE-IN` 标记直接 seek 跳过「广告区间」，标记误判时整段正片被跳过——典型现象就是跳几分钟、往回拖又能看。默认改为关闭，需要的在 设置 → 播放设置 → 广告过滤 里自行开启。
+- **掉出直播窗口不再一路追到最新**：`BEHIND_LIVE_WINDOW` 原来走 `seekToDefaultPosition()`（等于跳到 live edge），直播式 m3u8 的点播内容一次卡顿就会跳几分钟。改成按当前位置重连，位置若已不在窗口内 media3 会就近钳到窗口起点，最多跳一个窗口。
+- **新增跳段诊断日志**：`jump reason=… old→new delta=…` 与 `seekTo=… from=…`，以后再有跳段能直接看出是谁跳的、跳了多少。
 - 版本号 1.0.10（versionCode 742）。
 
 ## 1.0.9 — 首页后台加载、按钮上移到分类行之上、弹窗配色统一、备份保留 10 份

@@ -194,7 +194,7 @@ public class ExoPlayerEngine implements PlayerEngine {
     @Override
     public ErrorAction handleError(PlaybackException e) {
         ErrorAction action = switch (e.errorCode) {
-            case PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW -> seekToDefaultPosition();
+            case PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW -> replayCurrentPosition();
             case PlaybackException.ERROR_CODE_DECODER_INIT_FAILED, PlaybackException.ERROR_CODE_DECODER_QUERY_FAILED, PlaybackException.ERROR_CODE_DECODING_FAILED -> ErrorAction.DECODE;
             case PlaybackException.ERROR_CODE_IO_UNSPECIFIED, PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS, PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED, PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED, PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED, PlaybackException.ERROR_CODE_PARSING_MANIFEST_UNSUPPORTED -> retryFormat(e.errorCode);
             default -> ErrorAction.FATAL;
@@ -214,9 +214,13 @@ public class ExoPlayerEngine implements PlayerEngine {
         player.play();
     }
 
-    private ErrorAction seekToDefaultPosition() {
-        player.seekToDefaultPosition();
-        player.prepare();
+    private ErrorAction replayCurrentPosition() {
+        //掉出直播窗口时原来直接 seekToDefaultPosition()，也就是跳到最新边：对直播式 m3u8 的
+        //点播内容来说，一次卡顿就会「跳过几分钟」。改成按当前位置重连——位置若已不在窗口内，
+        //media3 会就近钳到窗口起点，最多跳一个窗口，不会一路追到最新。
+        long position = Math.max(0, player.getCurrentPosition());
+        SpiderDebug.log("player-engine", "behindLiveWindow replay position=%d live=%s url=%s", position, player.isCurrentMediaItemLive(), spec == null ? null : spec.getUrl());
+        startInternal(position);
         return ErrorAction.RECOVERED;
     }
 

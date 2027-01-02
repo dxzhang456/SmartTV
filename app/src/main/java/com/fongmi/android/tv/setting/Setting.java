@@ -694,7 +694,9 @@ public class Setting {
     }
 
     public static boolean isAdblock() {
-        return Prefers.getBoolean("adblock", true);
+        //默认关闭：过滤逻辑按源里的 CUE-OUT/CUE-IN 标记跳段，标记误判时会把正片当成广告
+        //直接 seek 过去，表现就是「看着看着跳了几分钟，往回拖又能看」。需要的用户在播放设置里自行开启。
+        return Prefers.getBoolean("adblock", false);
     }
 
     public static void putAdblock(boolean adblock) {
