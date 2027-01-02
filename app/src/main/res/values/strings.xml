@@ -212,11 +212,6 @@
     <string name="setting_wall_image">Wallpaper image</string>
     <string name="setting_wall_image_select">Select wallpaper</string>
     <string name="setting_wall_image_remote">Remote wallpaper</string>
-    <string name="setting_auto_play">Auto play</string>
-    <string name="setting_auto_next">Auto next episode</string>
-    <string name="setting_home_func">Home buttons</string>
-    <string name="home_func_select">Select home buttons</string>
-    <string name="setting_home_func_value">%1$d shown</string>
     <string name="setting_player">Player setting</string>
     <string name="setting_danmaku">Danmaku setting</string>
     <string name="setting_enhance">Enhancements</string>

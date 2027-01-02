@@ -3,7 +3,7 @@
 > 本文件由 `scripts/gen_readme.py` 自动生成，请勿手工编辑；
 > 修改功能说明请改脚本里的 `FEATURES`，版本与安装包信息会自动读取项目。
 
-- 版本：**1.0.9**（versionCode 741）
+- 版本：**1.0.8**（versionCode 740）
 - 包名：`com.smarttv.tv`
 - SDK：minSdk 23 · targetSdk 37 · compileSdk 37
 - 端：电视端（leanback）与手机端（mobile）
@@ -44,6 +44,16 @@
 - 深藏青（Smart）主题，低饱和分层配色，长看不刺眼
 - 中 / 繁 / 英三语，首次启动跟随系统语言
 - UI 缩放跟随系统或手动档位，适配不同电视与盒子
+
+## 安装包
+
+| 文件 | 目录 | 大小 | SHA-256（前 16 位） |
+| --- | --- | --- | --- |
+| `Smart影视-1.0.8-full-arm64-api23.apk` | `smarttv-api23` | 77.9 MB | `629fec4fbf96719f` |
+| `Smart影视-1.0.8-full-armv7-api23.apk` | `smarttv-api23` | 77.0 MB | `cd25d5caa9c5723b` |
+| `Smart影视-1.0.8-lite-arm64-api23.apk` | `smarttv-api23` | 50.6 MB | `ec94b093170c95f5` |
+
+完整版带 MPV 内核；精简版体积更小，仅保留 EXO / IJK。不确定设备架构时优先选 full-armv7（兼容面最广）。
 
 ## 构建
 
