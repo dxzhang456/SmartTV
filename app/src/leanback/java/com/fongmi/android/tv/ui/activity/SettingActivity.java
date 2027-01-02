@@ -40,6 +40,7 @@ import com.fongmi.android.tv.ui.dialog.LiveDialog;
 import com.fongmi.android.tv.ui.dialog.RestoreDialog;
 import com.fongmi.android.tv.ui.dialog.SiteBlockDialog;
 import com.fongmi.android.tv.ui.dialog.SiteDialog;
+import com.fongmi.android.tv.ui.dialog.WallPickerDialog;
 import com.fongmi.android.tv.utils.ConfigImport;
 import com.fongmi.android.tv.utils.FileUtil;
 import com.fongmi.android.tv.utils.Notify;
@@ -92,6 +93,7 @@ public class SettingActivity extends BaseActivity implements ConfigListener, Sit
         mBinding.wallUrl.setText(WallConfig.getDesc());
         mBinding.versionText.setText(BuildConfig.VERSION_NAME);
         mBinding.recordSyncText.setText(getSwitch(ViewingRecordSyncStore.isEnabled()));
+        setWallImageText();
         setCacheText();
         setOtherText();
     }
@@ -118,6 +120,7 @@ public class SettingActivity extends BaseActivity implements ConfigListener, Sit
         mBinding.doh.setOnClickListener(this::setDoh);
         mBinding.live.setOnClickListener(this::onLive);
         mBinding.wall.setOnClickListener(this::onWall);
+        mBinding.wallImage.setOnClickListener(this::onWallImage);
         mBinding.size.setOnClickListener(this::setSize);
         mBinding.language.setOnClickListener(this::setLanguage);
         mBinding.cache.setOnClickListener(this::onCache);
@@ -242,6 +245,15 @@ public class SettingActivity extends BaseActivity implements ConfigListener, Sit
 
     private void onWall(View view) {
         ConfigDialog.create().wall().show(this);
+    }
+
+    private void onWallImage(View view) {
+        WallPickerDialog.show(this, this::setWallImageText);
+    }
+
+    private void setWallImageText() {
+        int wall = Setting.getWall();
+        mBinding.wallImageText.setText(Setting.getBuiltInWallRes(wall) == 0 ? getString(R.string.setting_wall_image_remote) : Setting.getBuiltInWallName(wall));
     }
 
     private boolean onVodEdit(View view) {

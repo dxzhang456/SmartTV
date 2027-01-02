@@ -5,6 +5,8 @@
 - **现象**：1.0.6/1.0.7 上搜索几乎一条结果都没有；用户从应用内调试日志拉到的记录里，失败站点的错误是 `IllegalStateException: Did not write as much data as expected`（8 次）、js 源 `Unexpected end of JSON input`、其余 `Timed out` 30 秒，站点健康库里 123 个站点只有 13 个成功——而这 13 个恰好全是 py 源。
 - **根因**：1.0.6 把 catvod 的 `OkHttp` 空闲连接池从默认 5 条放宽到 16 条（keep-alive 5 分钟）。服务端与中间设备早已掐掉的连接仍被客户端复用，于是写入不足、响应为空、请求一直等到超时；py 源走 Python 自带的网络栈，不经过这个客户端，所以不受影响——这条分界线正是定位依据。
 - **改法**：撤掉 `connectionPool(16, …)`，恢复 OkHttp 默认连接池。搜索提速的其它改动（独立搜索池、无界队列、jar 本地复用、直播解析 O(n)）全部保留。
+- **新增「设置 → 电视背景图」**（电视端）：把 `drawable-nodpi/wallpaper_*.webp` 的全部 31 张背景图铺成 5 列网格，D-pad 移动、确定即切换并立即刷新桌面壁纸，当前使用的那张会高亮。原来切换内置壁纸只有壁纸行末尾的小房子按钮能「下一张」循环，想找某一张得按十几次。列表与 `CustomWallView` 共用同一份 id → drawable 映射（新增 `Setting.getBuiltInWallRes`），顺带把 `wallpaper_2/3/4` 这三张此前没有任何代码路径能选到的图也纳入了候选；选择时会一并把 `wallType` 归零，避免之前设过视频/GIF 壁纸时内置图不生效。
+- **修掉 Android 6 上的启动崩溃**：`OkProxySelector` 把代理规则存在 `CopyOnWriteArrayList` 里，却用 `sort(null)` / `removeIf(…)` 原地改写。这两个是 API 24 才有的集合默认方法，minSdk 23 下会被 desugar 成 `j$.util.*` 的默认实现，而它们依赖迭代器的 `set` / `remove`——`CopyOnWriteArrayList` 的迭代器两个都不支持，于是开启「壳代理」的设备一启动就 `UnsupportedOperationException: Unable to create application`。现在排序与删除都改为「筛到临时 ArrayList / 排序副本再整体回写」。同仓库其余三处 `CopyOnWriteArrayList`（搜索 Future、播放回调、响应头）只做 `add`/`clear`/遍历，不受影响。
 - 版本号 1.0.8（versionCode 740）。
 
 ## 1.0.7 — 修掉换台卡住与搜索「一个结果都没有」

@@ -9,6 +9,8 @@ import java.net.Authenticator;
 import java.net.ProxySelector;
 import java.net.SocketAddress;
 import java.net.URI;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -29,13 +31,22 @@ public class OkProxySelector extends ProxySelector {
         Authenticator.setDefault(new ProxyAuthenticator(this));
         items.forEach(Proxy::init);
         proxy.addAll(items);
-        proxy.sort(null);
+        // Android 6/7 上 CopyOnWriteArrayList.sort 会落到 desugar 的 List.sort 默认实现，
+        // 其迭代器不支持 set 而抛 UnsupportedOperationException，改为排序副本后整体回写。
+        List<Proxy> sorted = new ArrayList<>(proxy);
+        Collections.sort(sorted);
+        proxy.clear();
+        proxy.addAll(sorted);
         SpiderDebug.log("proxy", "selector add rules=%s total=%s", items.size(), proxy.size());
     }
 
     public synchronized void remove(String name) {
         int before = proxy.size();
-        proxy.removeIf(item -> item.getName().equals(name));
+        // 同理避免 Collection.removeIf 的 desugar 默认实现，自行筛选后回写。
+        List<Proxy> kept = new ArrayList<>();
+        for (Proxy item : proxy) if (!item.getName().equals(name)) kept.add(item);
+        proxy.clear();
+        proxy.addAll(kept);
         int removed = before - proxy.size();
         if (removed > 0) SpiderDebug.log("proxy", "selector remove name=%s removed=%s total=%s", name, removed, proxy.size());
     }

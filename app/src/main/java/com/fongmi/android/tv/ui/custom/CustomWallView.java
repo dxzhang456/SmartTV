@@ -142,7 +142,7 @@ public class CustomWallView extends FrameLayout implements DefaultLifecycleObser
 
     private void loadDesign(int wall) {
         if (!isReady()) return;
-        int resId = getDesignResId(wall);
+        int resId = Setting.getBuiltInWallRes(wall);
         if (resId != 0) binding.image.setImageResource(resId);
         else loadColor(Setting.getBuiltInWallColor(wall));
     }
@@ -164,39 +164,6 @@ public class CustomWallView extends FrameLayout implements DefaultLifecycleObser
         else if (isGreen(wall, type)) binding.image.setImageResource(R.drawable.wallpaper_1);
         else if (cache != null) binding.image.setImageDrawable(cache);
         else binding.image.setImageDrawable(new ColorDrawable(DEFAULT_WALL_COLOR));
-    }
-
-    private int getDesignResId(int wall) {
-        return switch (wall) {
-            case Setting.WALL_AURORA_GLASS -> R.drawable.wallpaper_design_10_aurora_glass;
-            case Setting.WALL_SUNSET_PRISM -> R.drawable.wallpaper_design_11_sunset_prism;
-            case Setting.WALL_MINT_GLACIER -> R.drawable.wallpaper_design_12_mint_glacier;
-            case Setting.WALL_LIQUID_CHROME -> R.drawable.wallpaper_design_13_liquid_chrome;
-            case Setting.WALL_NEON_BERRY -> R.drawable.wallpaper_design_14_neon_berry;
-            case Setting.WALL_CHAMPAGNE_MIST -> R.drawable.wallpaper_design_15_champagne_mist;
-            case Setting.WALL_GLASS_GRADIENT -> R.drawable.wallpaper_design_16_glass_gradient;
-            case Setting.WALL_DEEP_SPACE_GLASS -> R.drawable.wallpaper_design_17_deep_space_glass;
-            case Setting.WALL_POLAR_LIGHT_GLASS -> R.drawable.wallpaper_design_18_polar_light_glass;
-            case Setting.WALL_NEON_CYBER -> R.drawable.wallpaper_design_19_neon_cyber;
-            case Setting.WALL_WARM_MOON_GLASS -> R.drawable.wallpaper_design_20_warm_moon_glass;
-            case Setting.WALL_CRYSTAL_SKY -> R.drawable.wallpaper_design_21_crystal_sky;
-            case Setting.WALL_DREAM_PURPLE -> R.drawable.wallpaper_design_22_dream_purple;
-            case Setting.WALL_SKY_MINT -> R.drawable.wallpaper_design_23_sky_mint;
-            case Setting.WALL_FOREST_MIST -> R.drawable.wallpaper_design_24_forest_mist;
-            case Setting.WALL_DAYLIGHT_MINIMAL -> R.drawable.wallpaper_design_25_daylight_minimal;
-            case Setting.WALL_DEEP_SEA -> R.drawable.wallpaper_design_26_deep_sea;
-            case Setting.WALL_VIOLET_SMOKE -> R.drawable.wallpaper_design_27_violet_smoke;
-            case Setting.WALL_ROSE_VEIL -> R.drawable.wallpaper_design_28_rose_veil;
-            case Setting.WALL_EMERALD_AURORA -> R.drawable.wallpaper_design_29_emerald_aurora;
-            case Setting.WALL_BLUE_SILK -> R.drawable.wallpaper_design_30_blue_silk;
-            case Setting.WALL_PEACH_DAWN -> R.drawable.wallpaper_design_31_peach_dawn;
-            case Setting.WALL_GRAPHITE_SMOKE -> R.drawable.wallpaper_design_32_graphite_smoke;
-            case Setting.WALL_PASTEL_PRISM -> R.drawable.wallpaper_design_33_pastel_prism;
-            case Setting.WALL_MIDNIGHT_MOON -> R.drawable.wallpaper_design_34_midnight_moon;
-            case Setting.WALL_CYAN_CRYSTAL -> R.drawable.wallpaper_design_35_cyan_crystal;
-            case Setting.WALL_LAVENDER_CRYSTAL -> R.drawable.wallpaper_design_36_lavender_crystal;
-            default -> 0;
-        };
     }
 
     private void loadVideo(File file) {

@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat;
 
 import com.fongmi.android.tv.App;
 import com.fongmi.android.tv.BuildConfig;
+import com.fongmi.android.tv.R;
 import com.fongmi.android.tv.utils.Github;
 import com.fongmi.android.tv.utils.WebViewUtil;
 import com.github.catvod.crawler.DebugLogStore;
@@ -70,6 +71,12 @@ public class Setting {
             WALL_BLUE_SILK, WALL_CYAN_CRYSTAL, WALL_MINT_GLACIER, WALL_AURORA_GLASS, WALL_DEEP_SEA,
             WALL_LIQUID_CHROME, WALL_FOREST_MIST, WALL_EMERALD_AURORA, WALL_WARM_MOON_GLASS, WALL_PEACH_DAWN,
             WALL_CHAMPAGNE_MIST, WALL_SUNSET_PRISM
+    };
+
+    // 电视背景图可选清单：对应 drawable-nodpi/wallpaper_*.webp 全集，顺序即选择器展示顺序
+    private static final int[] WALL_IMAGE_IDS = {
+            1, 2, 3, 4, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28,
+            29, 30, 31, 32, 33, 34, 35, 36
     };
 
     private static final Type STRING_LIST = new TypeToken<List<String>>() {}.getType();
@@ -166,7 +173,51 @@ public class Setting {
     }
 
     public static boolean isBuiltInDesignWall(int wall) {
-        return wall != WALL_GREEN && isBuiltInWall(wall);
+        return wall != WALL_GREEN && getBuiltInWallRes(wall) != 0;
+    }
+
+    public static int[] getWallImageIds() {
+        return WALL_IMAGE_IDS.clone();
+    }
+
+    /**
+     * 内置背景图 id 对应的 drawable，0 表示不是内置背景图（远端壁纸或未设置）。
+     */
+    public static int getBuiltInWallRes(int wall) {
+        return switch (wall) {
+            case 1 -> R.drawable.wallpaper_1;
+            case 2 -> R.drawable.wallpaper_2;
+            case 3 -> R.drawable.wallpaper_3;
+            case 4 -> R.drawable.wallpaper_4;
+            case WALL_AURORA_GLASS -> R.drawable.wallpaper_design_10_aurora_glass;
+            case WALL_SUNSET_PRISM -> R.drawable.wallpaper_design_11_sunset_prism;
+            case WALL_MINT_GLACIER -> R.drawable.wallpaper_design_12_mint_glacier;
+            case WALL_LIQUID_CHROME -> R.drawable.wallpaper_design_13_liquid_chrome;
+            case WALL_NEON_BERRY -> R.drawable.wallpaper_design_14_neon_berry;
+            case WALL_CHAMPAGNE_MIST -> R.drawable.wallpaper_design_15_champagne_mist;
+            case WALL_GLASS_GRADIENT -> R.drawable.wallpaper_design_16_glass_gradient;
+            case WALL_DEEP_SPACE_GLASS -> R.drawable.wallpaper_design_17_deep_space_glass;
+            case WALL_POLAR_LIGHT_GLASS -> R.drawable.wallpaper_design_18_polar_light_glass;
+            case WALL_NEON_CYBER -> R.drawable.wallpaper_design_19_neon_cyber;
+            case WALL_WARM_MOON_GLASS -> R.drawable.wallpaper_design_20_warm_moon_glass;
+            case WALL_CRYSTAL_SKY -> R.drawable.wallpaper_design_21_crystal_sky;
+            case WALL_DREAM_PURPLE -> R.drawable.wallpaper_design_22_dream_purple;
+            case WALL_SKY_MINT -> R.drawable.wallpaper_design_23_sky_mint;
+            case WALL_FOREST_MIST -> R.drawable.wallpaper_design_24_forest_mist;
+            case WALL_DAYLIGHT_MINIMAL -> R.drawable.wallpaper_design_25_daylight_minimal;
+            case WALL_DEEP_SEA -> R.drawable.wallpaper_design_26_deep_sea;
+            case WALL_VIOLET_SMOKE -> R.drawable.wallpaper_design_27_violet_smoke;
+            case WALL_ROSE_VEIL -> R.drawable.wallpaper_design_28_rose_veil;
+            case WALL_EMERALD_AURORA -> R.drawable.wallpaper_design_29_emerald_aurora;
+            case WALL_BLUE_SILK -> R.drawable.wallpaper_design_30_blue_silk;
+            case WALL_PEACH_DAWN -> R.drawable.wallpaper_design_31_peach_dawn;
+            case WALL_GRAPHITE_SMOKE -> R.drawable.wallpaper_design_32_graphite_smoke;
+            case WALL_PASTEL_PRISM -> R.drawable.wallpaper_design_33_pastel_prism;
+            case WALL_MIDNIGHT_MOON -> R.drawable.wallpaper_design_34_midnight_moon;
+            case WALL_CYAN_CRYSTAL -> R.drawable.wallpaper_design_35_cyan_crystal;
+            case WALL_LAVENDER_CRYSTAL -> R.drawable.wallpaper_design_36_lavender_crystal;
+            default -> 0;
+        };
     }
 
     public static int getBuiltInWallColor(int wall) {
@@ -181,6 +232,7 @@ public class Setting {
 
     public static String getBuiltInWallName(int wall) {
         if (wall == WALL_GREEN) return "经典绿意";
+        if (wall == 2 || wall == 3 || wall == 4) return "内置背景 " + wall;
         String[] names = {"蓝紫流光", "珊瑚暮色", "薄荷星云", "银色潮汐", "莓果极光", "香槟晨雾", "玻璃渐变", "深空玻璃", "极光玻璃", "暗夜霓虹", "暖月玻璃", "冰晶幻彩", "梦幻紫霞", "雾青薄荷", "森林雾绿", "雾蓝极简", "深海月影", "紫雾星旋", "玫瑰薄雾", "翡翠极光", "蓝绸流影", "暖桃晨光", "石墨烟岚", "彩虹幻璃", "午夜月影", "水晶青蓝", "薰衣水晶"};
         int index = getDefaultWallIndex(wall) - 1;
         return index < 0 || index >= names.length ? "经典绿意" : names[index];
